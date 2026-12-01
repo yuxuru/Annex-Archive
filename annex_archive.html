@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Annex Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* ===== DESIGN TOKENS: Gentle, warm archival palette ===== */
+:root {
+  --bg: #F6F2E9;
+  --bg2: #EDE6D8;
+  --card: #FCF9F2;
+  --ink: #4A4238;
+  --mute: #7A7062;
+  --border: #C8BEB0;
+  --border-strong: #9E9282;
+  --acc: #9CAF88;
+  --acc-soft: rgba(156, 175, 136, 0.22);
+  --sh: rgba(74, 66, 56, 0.12);
+  --sh-hover: rgba(74, 66, 56, 0.2);
+  --dk: #352F27;
+  --warn: #D9A7A0;
+  --dot: rgba(158, 146, 130, 0.22);
+  --font-serif: 'Lora', Georgia, Cambria, serif;
+  --font-retro: 'Press Start 2P', monospace;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #23201D;
+    --bg2: #2B2723;
+    --card: #2F2B26;
+    --ink: #E6DFD3;
+    --mute: #A3998B;
+    --border: #4A433B;
+    --border-strong: #685F54;
+    --sh: rgba(0, 0, 0, 0.28);
+    --sh-hover: rgba(0, 0, 0, 0.42);
+    --dot: rgba(163, 153, 139, 0.12);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #23201D;
+  --bg2: #2B2723;
+  --card: #2F2B26;
+  --ink: #E6DFD3;
+  --mute: #A3998B;
+  --border: #4A433B;
+  --border-strong: #685F54;
+  --sh: rgba(0, 0, 0, 0.28);
+  --sh-hover: rgba(0, 0, 0, 0.42);
+  --dot: rgba(163, 153, 139, 0.12);
+}
+
+*, *:before, *:after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ===== TYPOGRAPHY: Retro Pixel + Literary Serif ===== */
+h1, .logo, .stat b {
+  font-family: var(--font-retro);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+h1 { font-size: clamp(0.95rem, 2.2vw, 1.3rem); margin: 0 0 0.5em; }
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.22rem;
+  margin: 1.75em 0 0.65em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.08rem;
+  margin: 0.45em 0 0.15em;
+}
+h4 {
+  font-family: var(--font-retro);
+  font-size: 0.58rem;
+  color: var(--mute);
+  margin: 0.9em 0 0.4em;
+  text-transform: uppercase;
+}
+
+a { color: inherit; transition: color 0.15s ease; }
+.m { color: var(--mute); font-size: 0.88rem; }
+
+/* ===== NAVIGATION SIDEBAR ===== */
+nav {
+  width: 245px;
+  flex: none;
+  background: var(--bg2);
+  border-right: 1.5px solid var(--border);
+  padding: 20px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+nav .logo {
+  font-size: 0.72rem;
+  margin-bottom: 16px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 9px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+nav a:hover {
+  background: var(--card);
+  border-color: var(--border);
+  transform: translateX(2px);
+}
+
+nav a.on {
+  background: var(--card);
+  border-color: var(--border-strong);
+  box-shadow: 2px 2px 0 var(--sh);
+}
+
+nav a .nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: background-color 0.2s, transform 0.2s;
+}
+nav a.on .nav-dot {
+  background: var(--acc);
+  transform: scale(1.35);
+}
+
+.nav-tools {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.foot {
+  text-align: center;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--mute);
+  padding-top: 8px;
+}
+
+/* ===== HEADER & LAYOUT ===== */
+.wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 24px;
+  border-bottom: 1.5px solid var(--border);
+  background: var(--card);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.top .logo { font-size: 0.78rem; margin: 0; }
+
+.save-badge {
+  font-size: 0.78rem;
+  color: var(--mute);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+.save-badge .pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.save-badge.flash {
+  border-color: var(--acc);
+  color: var(--ink);
+  transform: scale(1.03);
+}
+
+.sbox { flex: 1; min-width: 200px; position: relative; }
+
+input, select, textarea {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  width: 100%;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px var(--acc-soft);
+}
+textarea { min-height: 76px; resize: vertical; line-height: 1.6; }
+input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--acc); }
+
+#sr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 6px;
+  background: var(--card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px var(--sh-hover);
+  padding: 10px 14px;
+  z-index: 40;
+  max-height: 70vh;
+  overflow: auto;
+  animation: popIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#sr a {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+#sr a:hover { background: var(--bg2); }
+
+main {
+  padding: 26px 28px 48px;
+  max-width: 1080px;
+  width: 100%;
+  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 2px 2px 0 var(--sh);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background-color 0.18s ease;
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--sh-hover);
+  background: var(--bg);
+}
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--sh);
+}
+.btn.pri { background: var(--acc); color: var(--dk); border-color: rgba(53, 47, 39, 0.35); }
+.btn.pri:hover { filter: brightness(1.03); }
+.btn.warn { background: var(--warn); color: var(--dk); border-color: rgba(53, 47, 39, 0.35); }
+.btn.sm { padding: 5px 10px; font-size: 0.82rem; }
+
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+
+/* ===== CARDS, HERO & MONOGRAM AVATARS ===== */
+.hero {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 26px;
+  box-shadow: 3px 3px 0 var(--sh);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border-top: 8px solid var(--acc);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.stat {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--mute);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.stat:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.stat b {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+
+.card, .prof, .md {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 2px 3px 0 var(--sh);
+}
+
+.card {
+  padding: 16px;
+  text-decoration: none;
+  display: block;
+  border-top: 6px solid var(--c, var(--acc));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+  animation: fadeSlideUp 0.25s ease backwards;
+}
+a.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 4px 6px 0 var(--sh-hover);
+  border-color: var(--border-strong);
+}
+.card p { margin: 0.35em 0; font-size: 0.94rem; }
+
+.prof {
+  padding: 26px;
+  border-top: 8px solid var(--c, var(--acc));
+}
+.head { display: flex; gap: 18px; align-items: center; }
+
+/* Monogram / Geometric Emblem Avatars (No Emojis) */
+.av {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(53, 47, 39, 0.35);
+  border-radius: 8px;
+  font-family: var(--font-retro);
+  font-size: 0.85rem;
+  color: var(--dk);
+  flex: none;
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+.head .av { width: 74px; height: 74px; font-size: 1.35rem; border-radius: 12px; }
+.stack { display: flex; align-items: center; margin-top: 8px; }
+.stack .av {
+  width: 28px;
+  height: 28px;
+  font-size: 0.55rem;
+  margin-right: -6px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+/* ===== TAGS & CHIPS SYSTEM ===== */
+.tag, .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg2);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 2px 11px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 3px 5px 3px 0;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.chip { background: var(--c, var(--bg2)); color: var(--dk); border-color: rgba(53, 47, 39, 0.35); }
+.chip:hover { transform: translateY(-1px); filter: brightness(0.97); }
+
+button.tag, a.tag { cursor: pointer; font-family: var(--font-serif); }
+button.tag:hover, a.tag:hover {
+  background: var(--acc-soft);
+  border-color: var(--acc);
+  transform: translateY(-1px);
+}
+.tag.active {
+  background: var(--acc);
+  color: var(--dk);
+  border-color: rgba(53, 47, 39, 0.45);
+  font-weight: 700;
+}
+.tag-prefix { opacity: 0.6; font-size: 0.75rem; }
+
+/* Interactive Tag Pill Input in Forms */
+.tag-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 44px;
+  cursor: text;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.tag-editor:focus-within {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px var(--acc-soft);
+}
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg2);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 2px 9px;
+  font-size: 0.84rem;
+  animation: popIn 0.15s ease;
+}
+.tag-pill button {
+  background: none;
+  border: 0;
+  color: var(--mute);
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0 2px;
+}
+.tag-pill button:hover { color: var(--ink); }
+.tag-editor input {
+  border: 0;
+  padding: 3px 4px;
+  min-width: 130px;
+  flex: 1;
+  background: transparent;
+  box-shadow: none !important;
+}
+.tag-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+.tag-sug-btn {
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--mute);
+  border-radius: 14px;
+  padding: 1px 9px;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tag-sug-btn:hover {
+  border-style: solid;
+  border-color: var(--acc);
+  color: var(--ink);
+  background: var(--acc-soft);
+}
+
+/* ===== FILTERS & FORMS ===== */
+.filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr) auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: var(--bg2);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.f { margin: 14px 0; }
+.f > span { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 5px; }
+.inl { display: flex; gap: 8px; }
+.chk {
+  max-height: 135px;
+  overflow: auto;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--card);
+}
+.chk label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+
+.sws { display: flex; gap: 7px; flex-wrap: wrap; }
+.sws label { cursor: pointer; }
+.sws input { position: absolute; opacity: 0; }
+.sws i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 7px;
+  font-style: normal;
+  font-family: var(--font-retro);
+  font-size: 0.65rem;
+  color: var(--ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.sws i:hover { transform: translateY(-2px); }
+.sws input:checked + i {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  transform: scale(1.06);
+}
+
+/* ===== MODAL & TOAST ===== */
+#ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 32, 29, 0.48);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 14px;
+  animation: fadeIn 0.18s ease;
+}
+#ov[hidden], #sr[hidden], #toast[hidden] { display: none; }
+
+.md {
+  padding: 24px;
+  width: min(580px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+  animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.md h2 { margin-top: 0; }
+.err { color: #b5453b; font-weight: 600; font-size: 0.9rem; min-height: 1.2em; }
+
+#toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  z-index: 60;
+  animation: toastUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.empty {
+  text-align: center;
+  color: var(--mute);
+  font-style: italic;
+  padding: 28px 20px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.tl {
+  border-left: 2px solid var(--acc);
+  margin-left: 10px;
+  padding: 0 0 20px 20px;
+  position: relative;
+}
+.tl:before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--acc);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1.5px var(--border-strong);
+}
+
+.rl { padding-left: 20px; }
+.rl li { margin-bottom: 6px; }
+.x { background: none; border: 0; color: var(--mute); cursor: pointer; font-size: 0.9rem; padding: 2px 6px; }
+.x:hover { color: var(--ink); }
+
+.net {
+  width: 100%;
+  max-width: 540px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 2px 3px 0 var(--sh);
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 22px 0;
+}
+
+/* ===== KEYFRAME ANIMATIONS ===== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes toastUp {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+  nav {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-right: 0;
+    border-bottom: 1.5px solid var(--border);
+    padding: 8px 12px;
+  }
+  nav .logo, .foot, .nav-tools { display: none; }
+  nav a { white-space: nowrap; padding: 6px 10px; font-size: 0.88rem; }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .top { padding: 10px 14px; position: static; }
+  main { padding: 18px 16px 36px; }
+  .hero { flex-direction: column; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <span class="logo">ANNEX ARCHIVE</span>
+  <div id="nav" style="display:contents"></div>
+  <div class="nav-tools">
+    <button type="button" class="btn sm" data-act="toggle-theme" id="theme-btn">Theme: Auto</button>
+    <button type="button" class="btn sm" data-act="download-backup">Download Backup (.json)</button>
+  </div>
+  <div class="foot" id="foot"></div>
+</nav>
+
+<div class="wrap">
+  <header class="top">
+    <b class="logo">ANNEX ARCHIVE</b>
+    <span class="save-badge" id="save-badge" title="Changes automatically persist to your browser">
+      <span class="pulse-dot"></span>
+      <span id="save-text">Saved locally</span>
+    </span>
+    <div class="sbox">
+      <input id="q" placeholder="Search characters, classes, groups, stories or tags..." autocomplete="off" aria-label="Global search">
+      <div id="sr" hidden></div>
+    </div>
+    <button class="btn sm" data-act="toggle-theme" id="theme-btn-top" title="Switch light or dark mode">Theme</button>
+    <button class="btn pri" data-act="add-char">+ Character</button>
+  </header>
+  <main id="main"></main>
+</div>
+
+<div id="ov" hidden>
+  <div class="md" id="md" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ===== CLEAN SLATE SEED DATA: Empty collections, ready for your own world ===== */
+const SEED = () => ({
+  settings: {
+    sub: 'A quiet, personal record of characters, classes, circles, and chronicles.',
+    acc: '#9CAF88',
+    theme: 'auto',
+    names: 'Cedar,Juniper,Finch,Clover,Pebble,Marigold,Acorn,Fern,Willow,Poppy,Sorrel,Thistle,Wren,Hazel,Bramble,Lark,Sage,Moss,Tansy,Basil,Ivy,Quill,Dune,Rowan,Maple,Button,Teacup,Lantern'.split(',')
+  },
+  classes: [],
+  chars: [],
+  groups: [],
+  rels: [],
+  stories: []
+});
+
+/* ===== STORAGE & CONSTANTS ===== */
+const K = 'annex_v2';
+const PAL = ['#9CAF88', '#D9A7A0', '#E5D394', '#B8AED0', '#E2B49A', '#99BCC4', '#C5B398', '#B1CCA2'];
+const PN = ['Sage', 'Rose', 'Butter', 'Lavender', 'Peach', 'Sky', 'Sand', 'Mint'];
+/* Minimal geometric / archival symbols (no emojis) */
+const SYMBOLS = ['AUTO', 'I', 'II', 'III', 'IV', 'V', '✦', '◈', '❖', '❧', '✧', '❂'];
+const CATS = ['Social Circle', 'Friendship Group', 'Project Team', 'Event Committee', 'Organisation', 'Collaboration'];
+const SCATS = ['Historical Event', 'Competition', 'Collaboration', 'Major Development', 'Achievement', 'General Incident'];
+const NAV = [
+  ['home', 'Home'],
+  ['chars', 'Characters'],
+  ['classes', 'Classes'],
+  ['groups', 'Groups & Affiliations'],
+  ['chron', 'Chronicles'],
+  ['timeline', 'Timeline'],
+  ['config', 'Archive Settings']
+];
+const KEY = { char: 'chars', class: 'classes', group: 'groups', story: 'stories' };
+
+const FLOWER = '<svg viewBox="0 0 7 7" width="40" shape-rendering="crispEdges" aria-hidden="true"><g fill="#D9A7A0"><rect x="3" y="0" width="1" height="3"/><rect x="2" y="1" width="3" height="1"/></g><rect x="3" y="1" width="1" height="1" fill="#E5D394"/><g fill="#9CAF88"><rect x="3" y="3" width="1" height="4"/><rect x="1" y="5" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/></g></svg>';
+
+let db;
+try {
+  db = JSON.parse(localStorage.getItem(K));
+} catch (e) {}
+if (!db || !Array.isArray(db.chars)) {
+  db = SEED();
+  try { localStorage.setItem(K, JSON.stringify(db)); } catch (e) {}
+}
+
+const save = () => {
+  try {
+    localStorage.setItem(K, JSON.stringify(db));
+    const badge = $('#save-badge');
+    const txt = $('#save-text');
+    if (badge && txt) {
+      const now = new Date();
+      const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      txt.textContent = `Saved ${time}`;
+      badge.classList.add('flash');
+      clearTimeout(save.t);
+      save.t = setTimeout(() => badge.classList.remove('flash'), 700);
+    }
+  } catch (e) {
+    toast('Storage warning: could not write to browser storage.');
+  }
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const uid = p => p + Math.random().toString(36).slice(2, 8);
+const get = (t, i) => db[t].find(x => x.id === i);
+const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+const normTag = t => String(t || '').trim().toLowerCase().replace(/^#+/, '').replace(/\s+/g, '-');
+const parseTags = s => [...new Set(String(s || '').split(',').map(normTag).filter(Boolean))];
+
+const toast = m => {
+  const t = $('#toast');
+  t.textContent = m;
+  t.hidden = false;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { t.hidden = true; }, 2600);
+};
+
+const empty = m => `<p class="empty">${m}</p>`;
+const grid = (a, f, m) => a.length ? `<div class="grid">${a.map(f).join('')}</div>` : empty(m);
+const ul = s => lines(s).length ? `<ul>${lines(s).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : empty('Nothing documented yet. Use Edit to add entries.');
+const nf = () => empty('Entry not found. It may have been removed.') + '<div class="row"><a class="btn" href="#home">Return home</a></div>';
+
+/* Monogram generator: uses custom symbol if picked, otherwise clean initials */
+const emblemText = (item, fallback = 'AR') => {
+  if (item.icon && item.icon !== 'AUTO') return esc(item.icon);
+  const words = String(item.name || '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return fallback;
+  if (words.length === 1) return esc(words[0].slice(0, 2).toUpperCase());
+  return esc((words[0][0] + words[1][0]).toUpperCase());
+};
+
+const av = c => `<span class="av" style="background:${c.color || PAL[0]}">${emblemText(c, 'CH')}</span>`;
+const link = (t, x) => x ? `<a class="chip" style="--c:${x.color || '#EDE6D8'}" href="#${t}-${x.id}">${esc(x.name || x.title)}</a>` : '';
+const chips = (t, ids) => ids.length ? `<div class="row">${ids.map(i => link(t, get(KEY[t], i))).join('')}</div>` : '<p class="m">None linked yet.</p>';
+const opt = (a, v, all) => `<option value="">${all}</option>` + a.map(x => `<option value="${x.id}"${x.id === v ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
+
+/* Tag rendering & aggregation */
+const allArchiveTags = () => {
+  const set = new Set();
+  db.chars.forEach(c => (c.tags || []).forEach(t => set.add(t)));
+  db.stories.forEach(s => (s.tags || []).forEach(t => set.add(t)));
+  return [...set].sort();
+};
+
+const tagsHtml = (a, target = 'chars') => (a || []).length
+  ? `<div class="row" style="margin:6px 0 0">${a.map(t => `<button type="button" class="tag" data-act="filter-tag" data-target="${target}" data-tag="${esc(t)}" title="Filter by #${esc(t)}"><span class="tag-prefix">#</span>${esc(t)}</button>`).join('')}</div>`
+  : '';
+
+/* Auto-link character, class, and group names inside story prose */
+const autolink = t => {
+  const n = [
+    ...db.chars.map(x => ['char', x]),
+    ...db.classes.map(x => ['class', x]),
+    ...db.groups.map(x => ['group', x])
+  ].filter(([, x]) => x.name);
+  const e = esc(t);
+  if (!n.length) return e;
+  const re = new RegExp('\\b(' + n.map(([, x]) => x.name).sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
+  return e.replace(re, m => {
+    const h = n.find(([, x]) => esc(x.name) === m);
+    return h ? `<a href="#${h[0]}-${h[1].id}" style="font-weight:600;text-decoration:underline;text-decoration-color:var(--acc)">${m}</a>` : m;
+  });
+};
+
+/* ===== CARDS ===== */
+const cCard = c => {
+  const k = get('classes', c.classId);
+  return `<a class="card" href="#char-${c.id}" style="--c:${c.color}">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
+      ${av(c)}
+      <div style="min-width:0">
+        <h3 style="margin:0">${esc(c.name)}</h3>
+        <span class="m">${k ? esc(k.name) : 'Unassigned class'}</span>
+      </div>
+    </div>
+    <p>${esc(c.bio || 'No overview written yet.').slice(0, 115)}</p>
+    ${(c.tags || []).length ? `<div style="margin-top:6px">${c.tags.map(t => `<span class="tag"><span class="tag-prefix">#</span>${esc(t)}</span>`).join('')}</div>` : ''}
+  </a>`;
+};
+
+const stackOf = ids => ids.length
+  ? `<div class="stack">${ids.slice(0, 6).map(i => get('chars', i)).filter(Boolean).map(av).join('')}</div>`
+  : '';
+
+const kCard = k => {
+  const m = db.chars.filter(c => c.classId === k.id);
+  return `<a class="card" href="#class-${k.id}" style="--c:${k.color}">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
+      <span class="av" style="background:${k.color}">${emblemText(k, 'CL')}</span>
+      <div>
+        <h3 style="margin:0">${esc(k.name)}</h3>
+        <span class="m">${m.length} character${m.length === 1 ? '' : 's'}</span>
+      </div>
+    </div>
+    <p>${esc(k.desc || 'No description provided.')}</p>
+    ${stackOf(m.map(c => c.id))}
+  </a>`;
+};
+
+const gCard = g => `<a class="card" href="#group-${g.id}" style="--c:${g.color}">
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
+    <span class="av" style="background:${g.color}">${emblemText(g, 'GR')}</span>
+    <div>
+      <h3 style="margin:0">${esc(g.name)}</h3>
+      <span class="tag">${esc(g.cat)}</span>
+    </div>
+  </div>
+  <p class="m">${g.members.length} member${g.members.length === 1 ? '' : 's'}</p>
+  <p>${esc(g.desc || 'No description provided.')}</p>
+  ${stackOf(g.members)}
+</a>`;
+
+const sCard = s => `<a class="card" href="#story-${s.id}">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+    <span class="tag">${esc(s.cat)}</span>
+    <span class="m">${esc(s.date || 'Undated')}</span>
+  </div>
+  <h3>${esc(s.title)}</h3>
+  <p>${esc(s.summary || s.desc || '').slice(0, 130)}</p>
+  ${(s.tags || []).length ? `<div style="margin-top:6px">${s.tags.map(t => `<span class="tag"><span class="tag-prefix">#</span>${esc(t)}</span>`).join('')}</div>` : ''}
+</a>`;
+
+/* ===== VIEWS ===== */
+const home = () => {
+  const recent = [
+    ...db.chars.slice(-2).map(x => link('char', x)),
+    ...db.classes.slice(-1).map(x => link('class', x)),
+    ...db.stories.slice(-2).map(x => link('story', x))
+  ].filter(Boolean);
+
+  return `<section class="hero">
+    <div>${FLOWER}</div>
+    <div>
+      <h1>ANNEX ARCHIVE</h1>
+      <p style="margin:0;color:var(--mute)">${esc(db.settings.sub)}</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    ${[['chars', 'Characters'], ['classes', 'Classes'], ['groups', 'Groups'], ['stories', 'Stories']].map(([k, l]) => `<div class="stat"><b>${db[k].length}</b>${l}</div>`).join('')}
+  </div>
+
+  <div class="row">
+    <button class="btn pri" data-act="add-char">+ Add Character</button>
+    <button class="btn" data-act="add-class">+ Create Class</button>
+    <button class="btn" data-act="add-group">+ Create Group</button>
+    <button class="btn" data-act="add-story">+ Add Story</button>
+  </div>
+
+  <h2>Recently Added</h2>
+  ${recent.length ? `<div class="row">${recent.join('')}</div>` : empty('Your archive is a blank slate. Begin by adding your first character, class, or story above.')}
+
+  <h2>Featured Characters</h2>
+  ${grid(db.chars.slice(0, 4), cCard, 'No characters recorded yet.')}
+
+  <h2>Class Directory</h2>
+  ${grid(db.classes.slice(0, 3), kCard, 'No classes created yet.')}
+
+  <h2>Recent Chronicles</h2>
+  ${grid(db.stories.slice(-3).reverse(), sCard, 'No stories chronicled yet.')}`;
+};
+
+const F = { q: '', k: '', g: '', col: '', tag: '', sort: 'az', view: 'grid' };
+
+const charList = () => {
+  const q = F.q.toLowerCase();
+  const gm = (db.groups.find(g => g.id === F.g) || { members: [] }).members;
+  const a = db.chars.filter(c =>
+    (!q || (c.name + ' ' + c.bio + ' ' + (c.tags || []).join(' ')).toLowerCase().includes(q)) &&
+    (!F.k || c.classId === F.k) &&
+    (!F.g || gm.includes(c.id)) &&
+    (!F.col || c.color === F.col) &&
+    (!F.tag || (c.tags || []).includes(F.tag))
+  ).sort((x, y) => F.sort === 'az' ? x.name.localeCompare(y.name) : y.name.localeCompare(x.name));
+
+  return a.length
+    ? `<div class="${F.view === 'grid' ? 'grid' : 'list'}">${a.map(cCard).join('')}</div>`
+    : empty(db.chars.length ? 'No characters match the active filters.' : 'No characters yet. Click "+ Add Character" to create your first entry.');
+};
+
+const chars = () => {
+  const cTags = [...new Set(db.chars.flatMap(c => c.tags || []))].sort();
+  return `<div class="bar">
+    <h1>Characters</h1>
+    <button class="btn pri" data-act="add-char">+ Add Character</button>
+  </div>
+  <div class="filters">
+    <input class="flt" data-f="q" placeholder="Filter by name, bio, or tag..." value="${esc(F.q)}" aria-label="Filter characters">
+    <select class="flt" data-f="sort" aria-label="Sort">
+      <option value="az"${F.sort === 'az' ? ' selected' : ''}>A to Z</option>
+      <option value="za"${F.sort === 'za' ? ' selected' : ''}>Z to A</option>
+    </select>
+    <select class="flt" data-f="k" aria-label="Class">${opt(db.classes, F.k, 'All classes')}</select>
+    <select class="flt" data-f="g" aria-label="Group">${opt(db.groups, F.g, 'All groups')}</select>
+    <select class="flt" data-f="col" aria-label="Colour">
+      <option value="">All colours</option>
+      ${PAL.map((p, i) => `<option value="${p}"${p === F.col ? ' selected' : ''}>${PN[i]}</option>`).join('')}
+    </select>
+    <button class="btn" data-act="view">${F.view === 'grid' ? 'List' : 'Grid'}</button>
+  </div>
+  ${cTags.length ? `<div class="tag-bar"><span class="m" style="margin-right:6px">Tags:</span><button type="button" class="tag${!F.tag ? ' active' : ''}" data-act="set-char-tag" data-tag="">All</button>${cTags.map(t => `<button type="button" class="tag${F.tag === t ? ' active' : ''}" data-act="set-char-tag" data-tag="${esc(t)}"><span class="tag-prefix">#</span>${esc(t)}</button>`).join('')}</div>` : ''}
+  <div id="list">${charList()}</div>`;
+};
+
+const char = i => {
+  const c = get('chars', i);
+  if (!c) return nf();
+  const k = get('classes', c.classId);
+  const gs = db.groups.filter(g => g.members.includes(c.id));
+  const ss = db.stories.filter(s => s.chars.includes(c.id));
+  const peers = [...new Set(gs.flatMap(g => g.members))].filter(x => x !== c.id);
+
+  return `<div class="prof" style="--c:${c.color}">
+    <div class="head">
+      ${av(c)}
+      <div>
+        <span class="m">Record CH-${c.id.slice(1, 6).toUpperCase()} · ${PN[PAL.indexOf(c.color)] || 'Custom'}</span>
+        <h1>${esc(c.name)}</h1>
+        <p style="margin:0">${esc(c.bio)}</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" data-act="edit-char" data-id="${c.id}">Edit Profile</button>
+      <button class="btn warn" data-act="del-char" data-id="${c.id}">Delete</button>
+      <a class="btn" href="#chars">All Characters</a>
+    </div>
+    <hr>
+    <h2>Class</h2>
+    <div class="row">${k ? link('class', k) : '<span class="m">No class assigned.</span>'}</div>
+
+    <h2>Affiliations</h2>
+    ${gs.length ? `<div class="row">${gs.map(g => link('group', g)).join('')}</div>` : '<p class="m">No group affiliations yet.</p>'}
+
+    <h2>Overview & Tags</h2>
+    <p>${esc(c.bio || 'No overview written.')}</p>
+    ${c.interests ? `<p class="m">Distinguishing traits: ${esc(c.interests)}</p>` : ''}
+    ${tagsHtml(c.tags, 'chars')}
+
+    <h2>Notable Achievements</h2>
+    ${ul(c.ach)}
+
+    <h2>Significant Contributions</h2>
+    ${ul(c.contrib)}
+
+    <h2>Associated Stories</h2>
+    ${grid(ss, sCard, 'No stories linked yet.')}
+
+    <h2>Connections</h2>
+    <p class="m">Characters sharing a group affiliation with ${esc(c.name)}.</p>
+    <div class="row">${peers.map(p => link('char', get('chars', p))).join('') || '<span class="m">No shared group connections yet.</span>'}</div>
+  </div>`;
+};
+
+const classes = () => `<div class="bar">
+  <h1>Classes</h1>
+  <button class="btn pri" data-act="add-class">+ Create Class</button>
+</div>
+${grid(db.classes, kCard, 'No classes yet. Create your first class to organise characters.')}`;
+
+const klass = i => {
+  const k = get('classes', i);
+  if (!k) return nf();
+  const m = db.chars.filter(c => c.classId === i);
+  const gs = db.groups.filter(g => g.members.some(x => m.some(c => c.id === x)));
+  const ss = db.stories.filter(s => s.classes.includes(i));
+
+  return `<div class="prof" style="--c:${k.color}">
+    <div class="head">
+      <span class="av" style="background:${k.color}">${emblemText(k, 'CL')}</span>
+      <div>
+        <span class="m">${m.length} character${m.length === 1 ? '' : 's'}</span>
+        <h1>${esc(k.name)}</h1>
+        <p style="margin:0">${esc(k.desc)}</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn pri" data-act="add-char-class" data-id="${i}">+ Add Character to Class</button>
+      <button class="btn" data-act="edit-class" data-id="${i}">Edit Class</button>
+      <button class="btn warn" data-act="del-class" data-id="${i}">Delete</button>
+      <a class="btn" href="#classes">All Classes</a>
+    </div>
+    <h2>Roster</h2>
+    ${grid(m, cCard, 'No characters assigned to this class yet.')}
+    <h2>Associated Groups</h2>
+    <div class="row">${gs.map(g => link('group', g)).join('') || '<span class="m">No groups associated yet.</span>'}</div>
+    <h2>Stories</h2>
+    ${grid(ss, sCard, 'No stories linked yet.')}
+  </div>`;
+};
+
+const G = { net: false };
+
+const relList = gid => {
+  const a = db.rels.filter(r => !gid || r.a === gid || r.b === gid);
+  return a.length
+    ? `<ul class="rl">${a.map(r => `<li>${link('group', get('groups', r.a))} &harr; ${link('group', get('groups', r.b))} <span class="m">(${esc(r.type)})</span> <button class="x" data-act="del-rel" data-id="${db.rels.indexOf(r)}" aria-label="Remove relationship">Remove</button></li>`).join('')}</ul>`
+    : empty('No inter-group relationships documented yet.');
+};
+
+const net = () => {
+  if (!db.groups.length) return empty('Create at least one group to view the relationship network.');
+  const n = db.groups.length;
+  const pos = db.groups.map((g, i) => [210 + 125 * Math.cos(i * 6.283 / n), 175 + 125 * Math.sin(i * 6.283 / n)]);
+  const P = id => pos[db.groups.findIndex(g => g.id === id)];
+
+  return `<svg viewBox="0 0 420 350" class="net" role="img" aria-label="Group relationship network">
+    ${db.rels.map(r => {
+      const a = P(r.a), b = P(r.b);
+      return a && b ? `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--border-strong)" stroke-width="1.8" stroke-dasharray="5 4"><title>${esc(r.type)}</title></line>` : '';
+    }).join('')}
+    ${db.groups.map((g, i) => `<a href="#group-${g.id}">
+      <circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="22" fill="${g.color}" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="${pos[i][0]}" y="${pos[i][1] + 4}" text-anchor="middle" font-family="var(--font-retro)" font-size="10" fill="var(--dk)">${emblemText(g, 'GR')}</text>
+      <text x="${pos[i][0]}" y="${pos[i][1] + 38}" text-anchor="middle" font-family="var(--font-serif)" font-size="11.5" fill="var(--ink)">${esc(g.name.slice(0, 22))}</text>
+    </a>`).join('')}
+  </svg>`;
+};
+
+const groups = () => `<div class="bar">
+  <h1>Groups &amp; Affiliations</h1>
+  <div class="row">
+    <button class="btn" data-act="net">${G.net ? 'Hide Network' : 'Network View'}</button>
+    <button class="btn pri" data-act="add-group">+ Create Group</button>
+  </div>
+</div>
+${G.net ? `<div style="margin-bottom:16px">${net()}</div>` : ''}
+${grid(db.groups, gCard, 'No groups or circles created yet.')}
+<h2>Documented Relationships</h2>
+${relList()}`;
+
+const group = i => {
+  const g = get('groups', i);
+  if (!g) return nf();
+  const others = db.groups.filter(x => x.id !== i);
+  const ss = db.stories.filter(s => s.groups.includes(i));
+
+  return `<div class="prof" style="--c:${g.color}">
+    <div class="head">
+      <span class="av" style="background:${g.color}">${emblemText(g, 'GR')}</span>
+      <div>
+        <span class="tag">${esc(g.cat)}</span>
+        <h1 style="margin-top:6px">${esc(g.name)}</h1>
+        <p style="margin:0">${esc(g.desc)}</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" data-act="edit-group" data-id="${i}">Edit Group</button>
+      <button class="btn warn" data-act="del-group" data-id="${i}">Delete</button>
+      <a class="btn" href="#groups">All Groups</a>
+    </div>
+    <h2>Members (${g.members.length})</h2>
+    ${grid(g.members.map(m => get('chars', m)).filter(Boolean), cCard, 'No members added yet.')}
+    <h2>Events &amp; Contributions</h2>
+    ${ul(g.events)}
+    <h2>Stories</h2>
+    ${grid(ss, sCard, 'No stories linked yet.')}
+    <h2>Related Groups</h2>
+    ${relList(i)}
+    ${others.length ? `<div class="inl" style="margin-top:12px">
+      <select id="rg" aria-label="Group">${opt(others, '', 'Choose a group to link...')}</select>
+      <input id="rt" list="rl" placeholder="Relationship type (e.g. Collaboration)">
+      <datalist id="rl">
+        <option value="Collaboration">
+        <option value="Shared membership">
+        <option value="Common project">
+        <option value="Historical association">
+      </datalist>
+      <button class="btn" data-act="add-rel" data-id="${i}">Link</button>
+    </div>` : ''}
+  </div>`;
+};
+
+const S = { tag: '' };
+
+const chron = () => {
+  const sTags = [...new Set(db.stories.flatMap(s => s.tags || []))].sort();
+  const filtered = [...db.stories].reverse().filter(s => !S.tag || (s.tags || []).includes(S.tag));
+
+  return `<div class="bar">
+    <h1>The Chronicles</h1>
+    <button class="btn pri" data-act="add-story">+ Add Story</button>
+  </div>
+  ${sTags.length ? `<div class="tag-bar"><span class="m" style="margin-right:6px">Filter by tag:</span><button type="button" class="tag${!S.tag ? ' active' : ''}" data-act="set-story-tag" data-tag="">All</button>${sTags.map(t => `<button type="button" class="tag${S.tag === t ? ' active' : ''}" data-act="set-story-tag" data-tag="${esc(t)}"><span class="tag-prefix">#</span>${esc(t)}</button>`).join('')}</div>` : ''}
+  ${grid(filtered, sCard, db.stories.length ? 'No stories match that tag.' : 'No stories recorded yet. Add your first chronicle.')}`;
+};
+
+const story = i => {
+  const s = get('stories', i);
+  if (!s) return nf();
+  return `<div class="prof">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <span class="tag">${esc(s.cat)}</span>
+      <span class="m">Record ST-${s.id.slice(1, 6).toUpperCase()} · ${esc(s.date || 'Undated')}</span>
+    </div>
+    <h1>${esc(s.title)}</h1>
+    ${s.summary ? `<p style="font-size:1.06rem;color:var(--mute)"><em>${autolink(s.summary)}</em></p>` : ''}
+    <p style="white-space:pre-line">${autolink(s.desc)}</p>
+    ${tagsHtml(s.tags, 'chron')}
+    <div class="row" style="margin-top:16px">
+      <button class="btn" data-act="edit-story" data-id="${i}">Edit Story</button>
+      <button class="btn warn" data-act="del-story" data-id="${i}">Delete</button>
+      <a class="btn" href="#chron">All Chronicles</a>
+    </div>
+    <hr>
+    <h2>Characters Involved</h2>
+    ${chips('char', s.chars)}
+    <h2>Classes Involved</h2>
+    ${chips('class', s.classes)}
+    <h2>Groups Involved</h2>
+    ${chips('group', s.groups)}
+  </div>`;
+};
+
+const T = { f: '' };
+
+const timeline = () => {
+  const f = T.f;
+  const [t, id] = f.split(':');
+  const a = db.stories.filter(s =>
+    !f ||
+    (t === 'c' && s.chars.includes(id)) ||
+    (t === 'k' && s.classes.includes(id)) ||
+    (t === 'g' && s.groups.includes(id))
+  ).sort((x, y) => (x.date || '~').localeCompare(y.date || '~'));
+
+  const og = (l, p, arr) => arr.length
+    ? `<optgroup label="${l}">${arr.map(x => `<option value="${p}:${x.id}"${f === p + ':' + x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`
+    : '';
+
+  return `<div class="bar">
+    <h1>Timeline</h1>
+    <select class="tf" aria-label="Filter timeline" style="width:auto">
+      <option value="">All entries</option>
+      ${og('Characters', 'c', db.chars)}
+      ${og('Classes', 'k', db.classes)}
+      ${og('Groups', 'g', db.groups)}
+    </select>
+  </div>
+  ${a.length ? a.map(s => `<div class="tl">
+    <b>${esc(s.date || 'Undated')}</b>
+    <a class="card" href="#story-${s.id}" style="margin-top:6px">
+      <h3 style="margin-top:0">${esc(s.title)}</h3>
+      <p>${esc(s.summary)}</p>
+      <div class="row" style="margin-bottom:0">
+        ${s.chars.map(i => link('char', get('chars', i))).join('')}
+        ${s.classes.map(i => link('class', get('classes', i))).join('')}
+        ${s.groups.map(i => link('group', get('groups', i))).join('')}
+      </div>
+    </a>
+  </div>`).join('') : empty(db.stories.length ? 'No stories match this filter.' : 'No stories on the timeline yet.')}`;
+};
+
+const config = () => `<h1>Archive Settings</h1>
+<div class="card" style="margin-bottom:18px">
+  <p style="margin:0"><strong>Automatic Local Storage:</strong> Every edit is saved automatically inside this browser. Use <strong>Download Backup (.json)</strong> regularly to keep a portable file copy on your device.</p>
+</div>
+
+<div class="f"><span>Archive Subtitle</span><input id="s-sub" value="${esc(db.settings.sub)}"></div>
+<div class="f"><span>Accent Colour</span><input id="s-acc" type="color" value="${db.settings.acc}" style="width:80px;height:38px;padding:3px"></div>
+<div class="f"><span>Pseudonym Pool (comma separated, used by the Random Name generator)</span><textarea id="s-names">${esc(db.settings.names.join(', '))}</textarea></div>
+<div class="row"><button class="btn pri" data-act="save-set">Save Settings</button></div>
+
+<hr>
+<h2>Backup, Export &amp; Import</h2>
+<p class="m">Download a full JSON backup file to your computer, or paste JSON below to restore an archive.</p>
+<div class="row">
+  <button class="btn pri" data-act="download-backup">Download Backup (.json)</button>
+  <button class="btn" data-act="export">Show JSON in Box</button>
+  <button class="btn" data-act="import">Import from Box</button>
+  <button class="btn warn" data-act="reset">Clear Entire Archive</button>
+</div>
+<textarea id="io" style="min-height:140px;margin-top:10px" placeholder="Paste archive JSON here to import, or click 'Show JSON in Box'..." aria-label="Archive JSON"></textarea>
+<div class="f">
+  <span>Or load a backup file from your device:</span>
+  <input type="file" id="fi" accept=".json" aria-label="Choose JSON file">
+</div>`;
+
+/* ===== FORMS & INTERACTIVE TAG PILL EDITOR ===== */
+const fld = (l, h) => `<div class="f"><span>${l}</span>${h}</div>`;
+const checks = (n, a, sel, lab = x => x.name) => `<div class="chk">${a.map(x => `<label><input type="checkbox" name="${n}" value="${x.id}"${(sel || []).includes(x.id) ? ' checked' : ''}> ${esc(lab(x))}</label>`).join('') || '<span class="m">None created yet</span>'}</div>`;
+const sw = (v, n, list, name) => `<div class="sws">${list.map((p, i) => `<label title="${name ? name[i] : (p === 'AUTO' ? 'Automatic Initials' : p)}"><input type="radio" name="${n}" value="${p}"${p === (v || list[0]) ? ' checked' : ''}>${n === 'color' ? `<i style="background:${p}"></i>` : `<i>${p === 'AUTO' ? 'Ab' : p}</i>`}</label>`).join('')}</div>`;
+const area = (n, v) => `<textarea name="${n}">${esc(v)}</textarea>`;
+
+function tagField(initialTags = []) {
+  const existing = allArchiveTags();
+  const clean = [...new Set((initialTags || []).map(normTag).filter(Boolean))];
+  return `<div class="f">
+    <span>Tags (press Enter or comma to add)</span>
+    <div class="tag-editor" id="tag-box">
+      ${clean.map(t => `<span class="tag-pill" data-t="${esc(t)}">#${esc(t)}<button type="button" aria-label="Remove ${esc(t)}">&times;</button></span>`).join('')}
+      <input type="text" id="tag-in" placeholder="Add a tag..." autocomplete="off">
+      <input type="hidden" name="tags" id="tag-val" value="${esc(clean.join(','))}">
+    </div>
+    ${existing.length ? `<div class="tag-suggestions"><span class="m" style="font-size:0.78rem">Existing:</span>${existing.map(t => `<button type="button" class="tag-sug-btn" data-add-tag="${esc(t)}">+ #${esc(t)}</button>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+function initTagEditor() {
+  const box = $('#tag-box');
+  if (!box) return;
+  const input = $('#tag-in');
+  const hidden = $('#tag-val');
+
+  const getCurrent = () => [...box.querySelectorAll('.tag-pill')].map(el => el.dataset.t);
+  const sync = () => { hidden.value = getCurrent().join(','); };
+
+  const addTag = raw => {
+    const t = normTag(raw);
+    if (!t || getCurrent().includes(t)) return;
+    const pill = document.createElement('span');
+    pill.className = 'tag-pill';
+    pill.dataset.t = t;
+    pill.innerHTML = `#${esc(t)}<button type="button" aria-label="Remove ${esc(t)}">&times;</button>`;
+    box.insertBefore(pill, input);
+    sync();
+  };
+
+  box.addEventListener('click', e => {
+    if (e.target.tagName === 'BUTTON') {
+      e.target.closest('.tag-pill').remove();
+      sync();
+    } else {
+      input.focus();
+    }
+  });
+
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      if (input.value.trim()) {
+        input.value.split(',').forEach(addTag);
+        input.value = '';
+      }
+    } else if (e.key === 'Backspace' && !input.value) {
+      const pills = box.querySelectorAll('.tag-pill');
+      if (pills.length) {
+        pills[pills.length - 1].remove();
+        sync();
+      }
+    }
+  });
+
+  input.addEventListener('blur', () => {
+    if (input.value.trim()) {
+      input.value.split(',').forEach(addTag);
+      input.value = '';
+    }
+  });
+
+  document.querySelectorAll('[data-add-tag]').forEach(btn => {
+    btn.addEventListener('click', () => addTag(btn.dataset.addTag));
+  });
+}
+
+const closeM = () => { $('#ov').hidden = true; };
+
+function form(title, body, onSave) {
+  $('#md').innerHTML = `<form id="fm">
+    <h2>${title}</h2>
+    ${body}
+    <p class="err" id="err" role="alert"></p>
+    <div class="row">
+      <button class="btn pri">Save Entry</button>
+      <button type="button" class="btn" data-act="close">Cancel</button>
+      <button type="button" class="btn" data-act="clear">Clear Fields</button>
+    </div>
+  </form>`;
+  $('#ov').hidden = false;
+  initTagEditor();
+
+  $('#fm').onsubmit = e => {
+    e.preventDefault();
+    const pending = $('#tag-in');
+    if (pending && pending.value.trim()) {
+      pending.dispatchEvent(new Event('blur'));
+    }
+    const r = onSave(new FormData(e.target));
+    if (r) {
+      $('#err').textContent = r;
+    } else {
+      closeM();
+      save();
+      route();
+      toast('Saved to archive');
+    }
+  };
+  const f = $('#fm [name=name], #fm [name=title]');
+  f && f.focus();
+}
+
+function ask(msg, fn) {
+  $('#md').innerHTML = `<h2>Confirm Action</h2>
+    <p>${msg}</p>
+    <div class="row">
+      <button class="btn warn" id="yes">Confirm</button>
+      <button class="btn" data-act="close">Cancel</button>
+    </div>`;
+  $('#ov').hidden = false;
+  $('#yes').onclick = () => {
+    fn();
+    closeM();
+    save();
+    toast('Updated');
+    route();
+  };
+}
+
+const dup = (t, id, n) => db[t].some(x => x.id !== id && (x.name || '').toLowerCase() === n.toLowerCase());
+const blank = t => ({ id: uid('s'), title: t, summary: '', desc: '', date: '', cat: 'General Incident', chars: [], classes: [], groups: [], tags: [] });
+
+function charForm(c = {}) {
+  form(c.id ? 'Edit Character' : 'Add Character',
+    fld('Character Name', `<div class="inl"><input name="name" maxlength="40" required value="${esc(c.name)}"><button type="button" class="btn" data-act="rand">Random Name</button></div>`) +
+    fld('Card & Emblem Colour', sw(c.color, 'color', PAL, PN)) +
+    fld('Emblem Mark (Ab = Automatic Initials)', sw(c.icon || 'AUTO', 'icon', SYMBOLS)) +
+    fld('Class', `<select name="classId" id="cls">
+      ${db.classes.map(k => `<option value="${k.id}"${k.id === c.classId ? ' selected' : ''}>${esc(k.name)}</option>`).join('')}
+      <option value=""${!c.classId ? ' selected' : ''}>No class</option>
+      <option value="__new">+ Create a new class...</option>
+    </select><input name="newClass" id="nc" placeholder="New class name" hidden style="margin-top:6px">`) +
+    fld('Overview / Biography', area('bio', c.bio)) +
+    fld('Notable Achievements (one per line)', area('ach', c.ach)) +
+    fld('Significant Contributions (one per line)', area('contrib', c.contrib)) +
+    fld('Distinguishing Traits or Interests', `<input name="interests" value="${esc(c.interests)}">`) +
+    tagField(c.tags) +
+    fld('Group Affiliations', checks('groups', db.groups, db.groups.filter(g => g.members.includes(c.id)).map(g => g.id))) +
+    fld('Associated Stories', checks('stories', db.stories, db.stories.filter(s => s.chars.includes(c.id)).map(s => s.id), s => s.title)) +
+    fld('Or Quick-Create a Linked Story', `<input name="newStory" placeholder="New story title (optional)">`),
+    fd => {
+      const name = fd.get('name').trim();
+      if (!name) return 'Please enter a character name.';
+      if (dup('chars', c.id, name)) return `"${name}" already exists in the archive.`;
+
+      let kid = fd.get('classId');
+      if (kid === '__new') {
+        const n = (fd.get('newClass') || '').trim();
+        if (!n) return 'Enter a name for the new class.';
+        if (dup('classes', '', n)) return 'That class already exists. Select it from the dropdown.';
+        const k = { id: uid('k'), name: n, desc: '', color: fd.get('color'), icon: 'AUTO' };
+        db.classes.push(k);
+        kid = k.id;
+      }
+
+      const o = Object.assign(c.id ? c : { id: uid('c') }, {
+        name,
+        color: fd.get('color'),
+        icon: fd.get('icon'),
+        classId: kid,
+        bio: fd.get('bio'),
+        ach: fd.get('ach'),
+        contrib: fd.get('contrib'),
+        interests: fd.get('interests'),
+        tags: parseTags(fd.get('tags'))
+      });
+      if (!c.id) db.chars.push(o);
+
+      const gs = fd.getAll('groups');
+      db.groups.forEach(g => {
+        g.members = g.members.filter(m => m !== o.id);
+        if (gs.includes(g.id)) g.members.push(o.id);
+      });
+
+      const ss = fd.getAll('stories');
+      const ns = (fd.get('newStory') || '').trim();
+      if (ns) {
+        const s = blank(ns);
+        db.stories.push(s);
+        ss.push(s.id);
+      }
+      db.stories.forEach(s => {
+        s.chars = s.chars.filter(m => m !== o.id);
+        if (ss.includes(s.id)) s.chars.push(o.id);
+      });
+    }
+  );
+}
+
+function classForm(k = {}) {
+  form(k.id ? 'Edit Class' : 'Create Class',
+    fld('Class Name', `<input name="name" required value="${esc(k.name)}">`) +
+    fld('Description', area('desc', k.desc)) +
+    fld('Colour', sw(k.color, 'color', PAL, PN)) +
+    fld('Emblem Mark (Ab = Automatic Initials)', sw(k.icon || 'AUTO', 'icon', SYMBOLS)),
+    fd => {
+      const name = fd.get('name').trim();
+      if (!name) return 'Please name the class.';
+      if (dup('classes', k.id, name)) return 'A class with that name already exists.';
+      const o = Object.assign(k.id ? k : { id: uid('k') }, {
+        name,
+        desc: fd.get('desc'),
+        color: fd.get('color'),
+        icon: fd.get('icon')
+      });
+      if (!k.id) db.classes.push(o);
+    }
+  );
+}
+
+function groupForm(g = {}) {
+  const others = db.groups.filter(x => x.id !== g.id);
+  const rel = g.id ? db.rels.filter(r => r.a === g.id || r.b === g.id).map(r => r.a === g.id ? r.b : r.a) : [];
+
+  form(g.id ? 'Edit Group' : 'Create Group',
+    fld('Group Name', `<input name="name" required value="${esc(g.name)}">`) +
+    fld('Category (choose or type your own)', `<input name="cat" list="gc" value="${esc(g.cat || CATS[0])}"><datalist id="gc">${CATS.map(c => `<option value="${c}">`).join('')}</datalist>`) +
+    fld('Description', area('desc', g.desc)) +
+    fld('Colour', sw(g.color, 'color', PAL, PN)) +
+    fld('Emblem Mark (Ab = Automatic Initials)', sw(g.icon || 'AUTO', 'icon', SYMBOLS)) +
+    fld('Members', checks('members', db.chars, g.members)) +
+    fld('Related Groups', checks('rel', others, rel)) +
+    fld('Significant Events or Contributions (one per line)', area('events', g.events)),
+    fd => {
+      const name = fd.get('name').trim();
+      if (!name) return 'Please name the group.';
+      if (dup('groups', g.id, name)) return 'A group with that name already exists.';
+      const o = Object.assign(g.id ? g : { id: uid('g') }, {
+        name,
+        cat: fd.get('cat') || 'Circle',
+        desc: fd.get('desc'),
+        color: fd.get('color'),
+        icon: fd.get('icon'),
+        members: fd.getAll('members'),
+        events: fd.get('events')
+      });
+      if (!g.id) db.groups.push(o);
+
+      const want = fd.getAll('rel');
+      others.forEach(x => {
+        const i = db.rels.findIndex(r => (r.a === o.id && r.b === x.id) || (r.b === o.id && r.a === x.id));
+        const w = want.includes(x.id);
+        if (w && i < 0) db.rels.push({ a: o.id, b: x.id, type: 'Collaboration' });
+        if (!w && i >= 0) db.rels.splice(i, 1);
+      });
+    }
+  );
+}
+
+function storyForm(s = {}) {
+  form(s.id ? 'Edit Story' : 'Add Story',
+    fld('Story Title', `<input name="title" required value="${esc(s.title)}">`) +
+    fld('Date or Period (e.g. 2024 or 2024-05 for chronological sorting)', `<input name="date" value="${esc(s.date)}">`) +
+    fld('Category', `<select name="cat">${SCATS.map(c => `<option${c === s.cat ? ' selected' : ''}>${c}</option>`).join('')}</select>`) +
+    fld('Short Summary', `<input name="summary" value="${esc(s.summary)}">`) +
+    fld('Full Account (mentions of characters, classes & groups auto-link)', area('desc', s.desc)) +
+    tagField(s.tags) +
+    fld('Characters Involved', checks('chars', db.chars, s.chars)) +
+    fld('Classes Involved', checks('classes', db.classes, s.classes)) +
+    fld('Groups Involved', checks('groups', db.groups, s.groups)),
+    fd => {
+      const title = fd.get('title').trim();
+      if (!title) return 'Please give the story a title.';
+      const o = Object.assign(s.id ? s : blank(title), {
+        title,
+        date: fd.get('date').trim(),
+        cat: fd.get('cat'),
+        summary: fd.get('summary'),
+        desc: fd.get('desc'),
+        chars: fd.getAll('chars'),
+        classes: fd.getAll('classes'),
+        groups: fd.getAll('groups'),
+        tags: parseTags(fd.get('tags'))
+      });
+      if (!s.id) db.stories.push(o);
+    }
+  );
+}
+
+function rand() {
+  const used = db.chars.map(c => c.name.toLowerCase());
+  const cur = $('#fm [name=name]').value.toLowerCase();
+  const pool = db.settings.names.length ? db.settings.names : ['Pebble'];
+  const free = pool.filter(n => !used.includes(n.toLowerCase()) && n.toLowerCase() !== cur);
+  let n;
+  if (free.length) {
+    n = free[Math.floor(Math.random() * free.length)];
+  } else {
+    const b = pool[Math.floor(Math.random() * pool.length)];
+    let i = 2;
+    while (used.includes((b + ' ' + i).toLowerCase())) i++;
+    n = b + ' ' + i;
+  }
+  $('#fm [name=name]').value = n;
+}
+
+/* ===== ACTIONS ===== */
+const A = {
+  'add-char': () => charForm(),
+  'add-class': () => classForm(),
+  'add-group': () => groupForm(),
+  'add-story': () => storyForm(),
+  close: closeM,
+  rand,
+  clear: () => {
+    document.querySelectorAll('#fm input[type=text], #fm input:not([type]), #fm textarea').forEach(x => {
+      if (x.id !== 'tag-in') x.value = '';
+    });
+  },
+  view: () => { F.view = F.view === 'grid' ? 'list' : 'grid'; route(); },
+  net: () => { G.net = !G.net; route(); },
+  'add-char-class': i => charForm({ classId: i }),
+  'edit-char': i => charForm(get('chars', i)),
+  'edit-class': i => classForm(get('classes', i)),
+  'edit-group': i => groupForm(get('groups', i)),
+  'edit-story': i => storyForm(get('stories', i)),
+  'del-char': i => ask(`Delete ${esc(get('chars', i).name)}? They will also be removed from all groups and stories.`, () => {
+    db.chars = db.chars.filter(c => c.id !== i);
+    db.groups.forEach(g => g.members = g.members.filter(m => m !== i));
+    db.stories.forEach(s => s.chars = s.chars.filter(m => m !== i));
+    location.hash = 'chars';
+  }),
+  'del-class': i => ask(`Delete ${esc(get('classes', i).name)}? Members will remain in the archive without a class.`, () => {
+    db.chars.forEach(c => { if (c.classId === i) c.classId = ''; });
+    db.stories.forEach(s => s.classes = s.classes.filter(m => m !== i));
+    db.classes = db.classes.filter(k => k.id !== i);
+    location.hash = 'classes';
+  }),
+  'del-group': i => ask(`Delete ${esc(get('groups', i).name)}? Linked relationships will also be removed.`, () => {
+    db.groups = db.groups.filter(g => g.id !== i);
+    db.rels = db.rels.filter(r => r.a !== i && r.b !== i);
+    db.stories.forEach(s => s.groups = s.groups.filter(m => m !== i));
+    location.hash = 'groups';
+  }),
+  'del-story': i => ask(`Delete "${esc(get('stories', i).title)}"?`, () => {
+    db.stories = db.stories.filter(s => s.id !== i);
+    location.hash = 'chron';
+  }),
+  'del-rel': i => { db.rels.splice(+i, 1); save(); route(); },
+  'add-rel': i => {
+    const o = $('#rg').value;
+    const t = $('#rt').value.trim() || 'Collaboration';
+    if (!o) return toast('Choose a group to link first.');
+    db.rels = db.rels.filter(r => !((r.a === i && r.b === o) || (r.b === i && r.a === o)));
+    db.rels.push({ a: i, b: o, type: t });
+    save();
+    route();
+    toast('Groups linked');
+  },
+  'set-char-tag': (_, el) => { F.tag = el.dataset.tag; route(); },
+  'set-story-tag': (_, el) => { S.tag = el.dataset.tag; route(); },
+  'filter-tag': (_, el) => {
+    const target = el.dataset.target || 'chars';
+    const tag = el.dataset.tag || '';
+    if (target === 'chron') { S.tag = tag; location.hash = 'chron'; }
+    else { F.tag = tag; location.hash = 'chars'; }
+  },
+  'toggle-theme': () => {
+    const order = ['auto', 'light', 'dark'];
+    const cur = db.settings.theme || 'auto';
+    db.settings.theme = order[(order.indexOf(cur) + 1) % order.length];
+    save();
+    applySet();
+    toast(`Theme: ${db.settings.theme.charAt(0).toUpperCase() + db.settings.theme.slice(1)}`);
+  },
+  'save-set': () => {
+    db.settings.sub = $('#s-sub').value.trim() || db.settings.sub;
+    db.settings.acc = $('#s-acc').value;
+    db.settings.names = String($('#s-names').value || '').split(',').map(x => x.trim()).filter(Boolean);
+    save();
+    applySet();
+    toast('Settings saved');
+  },
+  'download-backup': () => {
+    try {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `annex-archive-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('Backup file downloaded');
+    } catch (e) {
+      toast('Could not trigger file download. Use Export JSON in Settings.');
+    }
+  },
+  export: () => {
+    $('#io').value = JSON.stringify(db, null, 2);
+    $('#io').select();
+    try { document.execCommand('copy'); toast('JSON copied to clipboard'); } catch (e) { toast('JSON ready in box'); }
+  },
+  import: () => {
+    try {
+      const p = JSON.parse($('#io').value);
+      if (!['chars', 'classes', 'groups', 'stories', 'rels', 'settings'].every(k => k in p)) throw 0;
+      ask('Importing will replace everything currently in your archive. Continue?', () => {
+        db = p;
+        applySet();
+        location.hash = 'home';
+      });
+    } catch (e) {
+      toast('Invalid Annex Archive JSON format.');
+    }
+  },
+  reset: () => ask('Clear the entire archive and start fresh? Download a backup first if you want to keep your entries.', () => {
+    db = SEED();
+    applySet();
+    location.hash = 'home';
+  })
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b && A[b.dataset.act]) {
+    e.preventDefault();
+    A[b.dataset.act](b.dataset.id, b);
+  }
+  if (e.target.id === 'ov') closeM();
+  if (!e.target.closest('.sbox')) $('#sr').hidden = true;
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeM();
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.f) {
+    F[t.dataset.f] = t.value;
+    $('#list').innerHTML = charList();
+  }
+  if (t.id === 'q') {
+    const h = search(t.value);
+    $('#sr').innerHTML = h;
+    $('#sr').hidden = !h;
+  }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'cls') $('#nc').hidden = t.value !== '__new';
+  if (t.classList.contains('tf')) { T.f = t.value; route(); }
+  if (t.id === 'fi' && t.files[0]) {
+    const r = new FileReader();
+    r.onload = () => {
+      $('#io').value = r.result;
+      toast('File loaded into box — click "Import from Box" to apply');
+    };
+    r.readAsText(t.files[0]);
+  }
+});
+
+/* Global search grouped by entity type + tags */
+function search(q) {
+  q = q.toLowerCase().trim();
+  if (!q) return '';
+  const m = (...f) => f.join(' ').toLowerCase().includes(q);
+  return [
+    ['Characters', 'char', db.chars.filter(c => m(c.name, c.bio, (c.tags || []).join(' ')))],
+    ['Classes', 'class', db.classes.filter(k => m(k.name, k.desc))],
+    ['Groups', 'group', db.groups.filter(g => m(g.name, g.desc, g.cat))],
+    ['Stories', 'story', db.stories.filter(s => m(s.title, s.summary, (s.tags || []).join(' ')))]
+  ].map(([l, t, a]) => `<h4>${l}</h4>` + (a.length
+    ? a.map(x => `<a href="#${t}-${x.id}">${esc(x.name || x.title)}</a>`).join('')
+    : '<span class="m">No matching records</span>')).join('');
+}
+
+/* Router */
+function route() {
+  const h = location.hash.slice(1) || 'home';
+  const [t, ...r] = h.split('-');
+  const V = { home, chars, char, classes, class: klass, groups, group, chron, story, timeline, config };
+  const key = KEY[t] ? (t === 'story' ? 'chron' : KEY[t]) : t;
+  const main = $('#main');
+  main.style.animation = 'none';
+  main.offsetHeight; /* trigger reflow for subtle entrance animation */
+  main.style.animation = '';
+  main.innerHTML = (V[t] || home)(r.join('-'));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + key));
+  $('#sr').hidden = true;
+  $('#q').value = '';
+  window.scrollTo(0, 0);
+}
+
+function applySet() {
+  document.documentElement.style.setProperty('--acc', db.settings.acc || '#9CAF88');
+  const th = db.settings.theme || 'auto';
+  if (th === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', th);
+
+  const label = `Theme: ${th.charAt(0).toUpperCase() + th.slice(1)}`;
+  if ($('#theme-btn')) $('#theme-btn').textContent = label;
+  if ($('#theme-btn-top')) $('#theme-btn-top').textContent = label;
+}
+
+$('#nav').innerHTML = NAV.map(([h, l]) => `<a href="#${h}"><span class="nav-dot"></span>${l}</a>`).join('');
+$('#foot').innerHTML = `${FLOWER}<div style="margin-top:6px">Every story leaves a footprint.</div>`;
+
+addEventListener('hashchange', route);
+applySet();
+route();
+</script>
+</body>
+</html>
