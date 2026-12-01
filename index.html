@@ -6,24 +6,24 @@
 <title>Annex Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-/* ===== DESIGN TOKENS: Warm Archival Parchment & Soft Charcoal ===== */
+/* ===== DESIGN TOKENS: Warm Parchment & Soft Charcoal ===== */
 :root {
-  --bg: #F6F2E9;
-  --bg2: #EDE6D8;
-  --card: #FCF9F2;
-  --ink: #463E35;
-  --mute: #7A7062;
-  --border: #CFC5B7;
-  --border-strong: #9E9282;
-  --acc: #9CAF88;
-  --acc-soft: rgba(156, 175, 136, 0.22);
-  --sh: rgba(70, 62, 53, 0.11);
-  --sh-hover: rgba(70, 62, 53, 0.19);
-  --dk: #312B24;
+  --bg: #F5F1E8;
+  --bg2: #EBE4D5;
+  --card: #FCFBF7;
+  --ink: #3D3830;
+  --mute: #756C5E;
+  --border: #CFC6B5;
+  --border-strong: #9C9180;
+  --acc: #8FA382;
+  --acc-soft: rgba(143, 163, 130, 0.22);
+  --sh: rgba(61, 56, 48, 0.11);
+  --sh-hover: rgba(61, 56, 48, 0.18);
+  --dk: #2C2822;
   --warn: #D9A7A0;
-  --dot: rgba(158, 146, 130, 0.2);
+  --dot: rgba(156, 145, 128, 0.22);
   --font-serif: 'Lora', Georgia, Cambria, serif;
   --font-retro: 'Press Start 2P', monospace;
   box-sizing: border-box;
@@ -33,30 +33,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #211E1B;
-    --bg2: #2A2622;
-    --card: #2E2A25;
-    --ink: #E6DFD3;
-    --mute: #A3998B;
-    --border: #484139;
-    --border-strong: #6A6055;
+    --bg: #1F1D1A;
+    --bg2: #292622;
+    --card: #26231F;
+    --ink: #EAE3D5;
+    --mute: #9E9484;
+    --border: #443E36;
+    --border-strong: #685F53;
     --sh: rgba(0, 0, 0, 0.28);
     --sh-hover: rgba(0, 0, 0, 0.44);
-    --dot: rgba(163, 153, 139, 0.11);
+    --dot: rgba(158, 148, 132, 0.12);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #211E1B;
-  --bg2: #2A2622;
-  --card: #2E2A25;
-  --ink: #E6DFD3;
-  --mute: #A3998B;
-  --border: #484139;
-  --border-strong: #6A6055;
+  --bg: #1F1D1A;
+  --bg2: #292622;
+  --card: #26231F;
+  --ink: #EAE3D5;
+  --mute: #9E9484;
+  --border: #443E36;
+  --border-strong: #685F53;
   --sh: rgba(0, 0, 0, 0.28);
   --sh-hover: rgba(0, 0, 0, 0.44);
-  --dot: rgba(163, 153, 139, 0.11);
+  --dot: rgba(158, 148, 132, 0.12);
 }
 
 *, *:before, *:after { box-sizing: inherit; }
@@ -88,7 +88,7 @@ h1 { font-size: clamp(0.92rem, 2.1vw, 1.25rem); margin: 0 0 0.45em; }
 h2 {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   margin: 1.8em 0 0.7em;
   padding-bottom: 0.32em;
   border-bottom: 1px solid var(--border);
@@ -110,9 +110,9 @@ h4 {
 a { color: inherit; transition: color 0.15s ease; }
 .m { color: var(--mute); font-size: 0.88rem; }
 
-/* ===== SIDEBAR NAVIGATION (Single Brand Location on Desktop) ===== */
+/* ===== SIDEBAR NAVIGATION (Single Brand Title on Desktop) ===== */
 nav {
-  width: 248px;
+  width: 246px;
   flex: none;
   background: var(--bg2);
   border-right: 1.5px solid var(--border);
@@ -143,7 +143,7 @@ nav {
   font-style: italic;
   color: var(--mute);
   margin-top: 6px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 nav a.nav-link {
@@ -194,30 +194,26 @@ nav a.nav-link.on .nav-dot {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border-radius: 8px;
   font-size: 0.8rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--mute);
+  background: var(--acc-soft);
+  border: 1px solid var(--acc);
+  color: var(--ink);
+  font-weight: 600;
   cursor: pointer;
   font-family: var(--font-serif);
   transition: all 0.16s ease;
 }
-.curator-pill:hover { border-color: var(--border-strong); color: var(--ink); }
-.curator-pill.active {
-  background: var(--acc-soft);
-  border-color: var(--acc);
-  color: var(--ink);
-  font-weight: 600;
-}
+.curator-pill:hover { filter: brightness(0.97); }
+.curator-pill[hidden] { display: none; }
 
 .foot-note {
   text-align: center;
   font-size: 0.78rem;
   font-style: italic;
   color: var(--mute);
-  padding-top: 4px;
+  padding-top: 2px;
 }
 
 /* ===== TOP SEARCH BAR ===== */
@@ -246,6 +242,7 @@ nav a.nav-link.on .nav-dot {
   align-items: center;
   gap: 8px;
 }
+.curator-status[hidden] { display: none; }
 
 .save-badge {
   font-size: 0.78rem;
@@ -349,9 +346,9 @@ main {
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--sh);
 }
-.btn.pri { background: var(--acc); color: var(--dk); border-color: rgba(49, 43, 36, 0.35); }
+.btn.pri { background: var(--acc); color: var(--dk); border-color: rgba(44, 40, 34, 0.35); }
 .btn.pri:hover { filter: brightness(1.03); }
-.btn.warn { background: var(--warn); color: var(--dk); border-color: rgba(49, 43, 36, 0.35); }
+.btn.warn { background: var(--warn); color: var(--dk); border-color: rgba(44, 40, 34, 0.35); }
 .btn.sm { padding: 5px 10px; font-size: 0.82rem; }
 
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -430,20 +427,23 @@ a.card:hover {
 }
 .head { display: flex; gap: 18px; align-items: center; }
 
-/* Crisp Pixel SVG Emblem Badges */
+/* Crisp Pixel SVG Emblem Badges & Monograms */
 .av {
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1.5px solid rgba(49, 43, 36, 0.35);
+  border: 1.5px solid rgba(44, 40, 34, 0.35);
   border-radius: 9px;
   color: var(--dk);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
   flex: none;
   user-select: none;
 }
 .av svg { width: 24px; height: 24px; display: block; }
-.head .av { width: 74px; height: 74px; border-radius: 12px; }
+.head .av { width: 74px; height: 74px; border-radius: 12px; font-size: 1.9rem; }
 .head .av svg { width: 40px; height: 40px; }
 
 .stack { display: flex; align-items: center; margin-top: 8px; }
@@ -452,6 +452,7 @@ a.card:hover {
   height: 28px;
   margin-right: -6px;
   border-radius: 7px;
+  font-size: 0.78rem;
   box-shadow: 0 0 0 2px var(--card);
 }
 .stack .av svg { width: 15px; height: 15px; }
@@ -472,7 +473,7 @@ a.card:hover {
   text-decoration: none;
   transition: all 0.15s ease;
 }
-.chip { background: var(--c, var(--bg2)); color: var(--dk); border-color: rgba(49, 43, 36, 0.35); }
+.chip { background: var(--c, var(--bg2)); color: var(--dk); border-color: rgba(44, 40, 34, 0.35); }
 .chip:hover { transform: translateY(-1px); filter: brightness(0.97); }
 
 button.tag, a.tag { cursor: pointer; font-family: var(--font-serif); }
@@ -484,7 +485,7 @@ button.tag:hover, a.tag:hover {
 .tag.active {
   background: var(--acc);
   color: var(--dk);
-  border-color: rgba(49, 43, 36, 0.45);
+  border-color: rgba(44, 40, 34, 0.45);
   font-weight: 700;
 }
 .tag-prefix { opacity: 0.6; font-size: 0.75rem; }
@@ -605,6 +606,8 @@ button.tag:hover, a.tag:hover {
   border: 1.5px solid var(--border-strong);
   border-radius: 8px;
   font-style: normal;
+  font-weight: 700;
+  font-size: 0.85rem;
   color: var(--ink);
   background: var(--bg);
   transition: transform 0.14s ease, box-shadow 0.14s ease;
@@ -617,15 +620,15 @@ button.tag:hover, a.tag:hover {
   transform: scale(1.06);
 }
 
-/* ===== COLOPHON META GRID ===== */
+/* ===== ABOUT / COLOPHON META GRID ===== */
 .meta-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
   margin: 16px 0;
 }
 .meta-item {
-  background: var(--card);
+  background: var(--bg);
   border: 1.5px solid var(--border);
   border-radius: 10px;
   padding: 14px 16px;
@@ -644,7 +647,7 @@ button.tag:hover, a.tag:hover {
 #ov {
   position: fixed;
   inset: 0;
-  background: rgba(33, 30, 27, 0.5);
+  background: rgba(31, 29, 26, 0.52);
   backdrop-filter: blur(2px);
   display: grid;
   place-items: center;
@@ -687,7 +690,7 @@ button.tag:hover, a.tag:hover {
   padding: 28px 20px;
   border: 1.5px dashed var(--border-strong);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .tl {
@@ -749,7 +752,7 @@ hr {
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 800px) {
   body { flex-direction: column; }
   nav {
     width: 100%;
@@ -785,14 +788,14 @@ hr {
 <nav aria-label="Main">
   <div class="brand-box">
     <a href="#home" class="brand">ANNEX ARCHIVE</a>
-    <span class="brand-sub" id="nav-sub">A living record of characters, rooms, circles &amp; chronicles.</span>
+    <span class="brand-sub" id="nav-sub">A curated record of characters, rooms, groups, and chronicles.</span>
   </div>
   <div id="nav" style="display:contents"></div>
   <div class="nav-foot">
-    <button type="button" class="btn sm" data-act="toggle-theme" id="theme-btn">Theme: Auto</button>
-    <button type="button" class="curator-pill" data-act="toggle-curator" id="curator-btn" title="Unlock editing tools for the archive curator">
-      <span id="curator-label">Curator Mode: Locked</span>
-      <span id="curator-icon" aria-hidden="true"></span>
+    <button type="button" class="btn sm" data-act="toggle-theme" id="theme-btn">Theme: Light</button>
+    <button type="button" class="curator-pill" data-act="lock-curator" id="curator-pill" hidden title="Lock Curator Mode and return to public read-only view">
+      <span>Curator Mode Active (Lock)</span>
+      <span aria-hidden="true">&#10005;</span>
     </button>
     <div class="foot-note">Every story leaves a footprint.</div>
   </div>
@@ -806,7 +809,7 @@ hr {
       <div id="sr" hidden></div>
     </div>
     <div class="curator-status" id="top-curator-bar" hidden>
-      <span class="save-badge" id="save-badge" title="Changes persist automatically in your browser">
+      <span class="save-badge" id="save-badge" title="Changes persist automatically in your browser until published">
         <span class="pulse-dot"></span>
         <span id="save-text">Saved locally</span>
       </span>
@@ -821,96 +824,98 @@ hr {
 </div>
 <div id="toast" role="status" hidden></div>
 
-<!-- EMBEDDED ARCHIVE PAYLOAD (Updated automatically when you click "Download Updated index.html") -->
-<script id="archive-seed" type="application/json">
-{
-  "settings": {
-    "sub": "A living record of characters, rooms, circles & chronicles.",
-    "acc": "#9CAF88",
-    "theme": "auto",
-    "curatorPass": "",
-    "updatedAt": ""
-  },
-  "classes": [],
-  "chars": [],
-  "groups": [],
-  "rels": [],
-  "stories": []
-}
-</script>
-
 <script>
-/* ===== CURATED RANDOM NAME POOLS (Hidden from UI, powers Random Name buttons) ===== */
+/* ===== CURATOR PASSCODE CONFIGURATION ===== */
+/* Change 'annex2026' to your own secret passcode before uploading to GitHub! */
+const CURATOR_PASS = 'annex2026';
+
+/* ===== BUNDLED ARCHIVE DATA (Updated automatically by "Download Updated index.html") ===== */
+const ARCHIVE_DATA = /*__DATA_START__*/{"lastUpdated":"01 Dec 2026","settings":{"sub":"A curated record of characters, rooms, groups, and chronicles."},"classes":[],"chars":[],"groups":[],"rels":[],"stories":[]}/*__DATA_END__*/;
+
+/* ===== MASSIVE CURATED RANDOM NAME POOLS (Hidden from UI) ===== */
 const CHAR_NAMES = [
   'Cedar', 'Juniper', 'Finch', 'Clover', 'Pebble', 'Marigold', 'Acorn', 'Fern',
   'Willow', 'Poppy', 'Sorrel', 'Thistle', 'Wren', 'Hazel', 'Bramble', 'Lark',
   'Sage', 'Moss', 'Tansy', 'Basil', 'Ivy', 'Quill', 'Dune', 'Rowan',
-  'Maple', 'Button', 'Teacup', 'Lantern', 'Alder', 'Pip', 'Saffron', 'Kestrel',
-  'Nettle', 'Briar', 'Fennel', 'Robin', 'Cobble', 'Yarrow', 'birch', 'Ochre',
-  'Mallow', 'Flint', 'Laurel', 'Sparrow', 'Damson', 'Cinder', 'Reed', 'Vesper',
-  'Linden', 'Aster', 'Coriander', 'Gorse', 'Hollis', 'Tamarind', 'Bramble', 'Celandine',
-  'Jasper', 'Opal', 'Sable', 'Wisteria', 'Merlin', 'Beryl', 'Linnet', 'Cypress',
-  'Thyme', 'Borage', 'Chervil', 'Rye', 'Anise', 'Orchard', 'Cairn', 'Fable',
-  'Vellum', 'Bram', 'Tansy', 'Clove', 'Mireille', 'Sylvan', 'Corvus', 'Elodie',
-  'Peregrine', 'Aurelia', 'Caspian', 'Soren', 'Isolde', 'Leander', 'Maren', 'Thalia'
-].map(n => n.charAt(0).toUpperCase() + n.slice(1));
-
-const CLASS_NAMES = [
-  'Moss Room', 'Lantern Room', 'Orchard Room', 'Solarium Room', 'Cedar Room',
-  'Bramble Room', 'Fernery Room', 'Clover Room', 'Bellflower Room', 'Thistle Room',
-  'Library Annex Room', 'Courtyard Room', 'Archive Room', 'Juniper Room', 'Willow Room',
-  'Meadow Room', 'Vellum Room', 'hearth Room', 'Terrace Room', 'Sunbeam Room',
-  'Birch Room', 'Rowan Room', 'Marigold Room', 'Kestrel Room', 'Sparrow Room',
-  'Cobble Room', 'Belfry Room', 'Gallery Room', 'Conservatory Room', 'Atrium Room',
-  'Saffron Room', 'Cypress Room', 'Laurel Room', 'Hazel Room', 'Brookside Room',
-  'Pebble Room', 'Wisteria Room', 'Alder Room', 'Linden Room', 'Observatory Room'
-].map(n => n.charAt(0).toUpperCase() + n.slice(1));
-
-const GROUP_NAMES = [
-  'The Lantern Guild', 'Table Seven', 'The Fete Committee', 'The Marginalia Society',
-  'Courtyard Gardeners', 'The Archivist Circle', 'The Belltower Watch', 'The Tea & Ledger Club',
-  'The Corridor Readers', 'The Mural Collective', 'The Lost & Found Bureau', 'The Quill & Ink Society',
-  'The Greenhouse Syndicate', 'The Almanac Board', 'The Evening Choir', 'The Chess & Checkers Union',
-  'The Solarium Club', 'The Pressed Leaf Society', 'The Dispatch Runners', 'The Hearthside Circle',
-  'The Stairwell Council', 'The Sketchbook Brigade', 'The Chronicle Keepers', 'The Foundry Table',
-  'The Sundial Committee', 'The Bramble Dispatch', 'The Quiet Corner', 'The Orchard Assembly'
+  'Maple', 'Button', 'Teacup', 'Lantern', 'Alder', 'Aster', 'Birch', 'Briar',
+  'Brook', 'Cobalt', 'Coral', 'Cypress', 'Dahlia', 'Dew', 'Elm', 'Ember',
+  'Fable', 'Flint', 'Flora', 'Frost', 'Gale', 'Garnet', 'Grove', 'Harbor',
+  'Heath', 'Hollow', 'Indigo', 'Jasper', 'Kestrel', 'Laurel', 'Linden', 'Lyric',
+  'Meadow', 'Mirth', 'Nettle', 'Nutmeg', 'Oaken', 'Olive', 'Onyx', 'Opal',
+  'Orion', 'Pippin', 'Plover', 'Quartz', 'Reed', 'Robin', 'Saffron', 'Sequoia',
+  'Slate', 'Solstice', 'Sparrow', 'Spruce', 'Starling', 'Sterling', 'Sycamore', 'Timber',
+  'Umber', 'Vesper', 'Waverly', 'Yarrow', 'Zephyr'
 ];
 
-/* ===== CRISP PIXEL SVG EMBLEMS (No Emojis, No Roman Numerals) ===== */
-const EMBLEM_KEYS = ['sprout', 'blossom', 'pine', 'book', 'star', 'lantern', 'quill', 'moon', 'shield', 'compass', 'crystal', 'leaf'];
+const CLASS_NAMES = [
+  'Moss Room', 'Lantern Room', 'Orchard Room', 'Cedar Room', 'Solarium Room',
+  'Bramble Room', 'Fern Room', 'Sundial Room', 'Archive Room', 'Hearth Room',
+  'Juniper Room', 'Willow Room', 'Clover Room', 'Pebble Room', 'Meadow Room',
+  'Starlight Room', 'Thistle Room', 'Ivy Room', 'Brook Room', 'Birch Room',
+  'Laurel Room', 'Saffron Room', 'Vesper Room', 'Courtyard Room', 'Conservatory Room',
+  'Observatory Room', 'Gallery Room', 'Atrium Room', 'Terrace Room', 'Cloister Room',
+  'Belfry Room', 'Alchemist Room', 'Cartography Room', 'Botany Room', 'Loom Room'
+];
+
+const GROUP_NAMES = [
+  'The Lantern Guild', 'Lunch Table Seven', 'The Fete Committee', 'The Margin Sketchers',
+  'The Courtyard Keepers', 'The Midnight Readers', 'The Belltower Watch', 'The Tea & Ledger Society',
+  'The Archive Stewards', 'The Quiz Vanguard', 'The First Floor Collective', 'The Inkwell Circle',
+  'The Attic Explorers', 'The Greenhouse Crew', 'The Corridor Runners', 'The Chronicle Club',
+  'The East Wing Syndicate', 'The Paper Bridge Project', 'The Solstice Planners', 'The Lost & Found League',
+  'The Stairwell Council', 'The Chess & Chalk Club', 'The Rainy Day Roster', 'The North Gate Fellows',
+  'The Fieldwork Unit', 'The Vellum Press', 'The Sundial Assembly', 'The Courtyard Choir',
+  'The Bramble Dispatch', 'The Quiet Corner'
+];
+
+/* ===== 12 CRISP PIXEL-ART SVG EMBLEMS + MONOGRAM OPTION ===== */
+const EMBLEM_KEYS = ['monogram', 'sprout', 'blossom', 'pine', 'book', 'star', 'lantern', 'mushroom', 'quill', 'moon', 'shield', 'compass', 'key'];
 const EMBLEM_LABELS = {
-  sprout: 'Sprout', blossom: 'Blossom', pine: 'Pine', book: 'Tome',
-  star: 'North Star', lantern: 'Lantern', quill: 'Quill', moon: 'Crescent',
-  shield: 'Crest', compass: 'Compass', crystal: 'Prism', leaf: 'Pressed Leaf'
+  monogram: 'Initial Monogram',
+  sprout: 'Sprout',
+  blossom: 'Blossom',
+  pine: 'Pine',
+  book: 'Book',
+  star: 'Star',
+  lantern: 'Lantern',
+  mushroom: 'Mushroom',
+  quill: 'Quill',
+  moon: 'Moon',
+  shield: 'Shield',
+  compass: 'Compass',
+  key: 'Key'
 };
 
 const EMBLEM_SVGS = {
   sprout: '<rect x="7" y="6" width="2" height="8"/><rect x="4" y="5" width="3" height="2"/><rect x="3" y="4" width="2" height="1"/><rect x="9" y="4" width="3" height="2"/><rect x="11" y="3" width="2" height="1"/><rect x="5" y="13" width="6" height="1"/>',
-  blossom: '<rect x="7" y="2" width="2" height="3"/><rect x="7" y="11" width="2" height="3"/><rect x="2" y="7" width="3" height="2"/><rect x="11" y="7" width="3" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="6" y="6" width="4" height="4" fill="#FCF9F2"/>',
+  blossom: '<rect x="7" y="2" width="2" height="3"/><rect x="7" y="11" width="2" height="3"/><rect x="2" y="7" width="3" height="2"/><rect x="11" y="7" width="3" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="6" y="6" width="4" height="4" fill="#FCFBF7"/>',
   pine: '<rect x="7" y="2" width="2" height="2"/><rect x="6" y="4" width="4" height="2"/><rect x="5" y="6" width="6" height="2"/><rect x="4" y="8" width="8" height="2"/><rect x="3" y="10" width="10" height="2"/><rect x="7" y="12" width="2" height="2"/>',
-  book: '<rect x="3" y="3" width="10" height="10"/><rect x="4" y="4" width="3" height="8" fill="#FCF9F2"/><rect x="9" y="4" width="3" height="8" fill="#FCF9F2"/><rect x="7" y="3" width="2" height="10"/>',
-  star: '<rect x="7" y="2" width="2" height="12"/><rect x="2" y="7" width="12" height="2"/><rect x="5" y="5" width="6" height="6"/><rect x="7" y="7" width="2" height="2" fill="#FCF9F2"/>',
-  lantern: '<rect x="6" y="2" width="4" height="1"/><rect x="5" y="4" width="6" height="1"/><rect x="4" y="5" width="8" height="7"/><rect x="6" y="6" width="4" height="5" fill="#FCF9F2"/><rect x="5" y="12" width="6" height="2"/>',
+  book: '<rect x="3" y="3" width="10" height="10"/><rect x="4" y="4" width="3" height="8" fill="#FCFBF7"/><rect x="9" y="4" width="3" height="8" fill="#FCFBF7"/><rect x="7" y="3" width="2" height="10"/>',
+  star: '<rect x="7" y="2" width="2" height="12"/><rect x="2" y="7" width="12" height="2"/><rect x="5" y="5" width="6" height="6"/><rect x="7" y="7" width="2" height="2" fill="#FCFBF7"/>',
+  lantern: '<rect x="6" y="2" width="4" height="1"/><rect x="5" y="4" width="6" height="1"/><rect x="4" y="5" width="8" height="7"/><rect x="6" y="6" width="4" height="5" fill="#FCFBF7"/><rect x="5" y="12" width="6" height="2"/>',
+  mushroom: '<rect x="5" y="3" width="6" height="2"/><rect x="3" y="5" width="10" height="3"/><rect x="2" y="7" width="12" height="2"/><rect x="5" y="5" width="2" height="2" fill="#FCFBF7"/><rect x="9" y="6" width="2" height="2" fill="#FCFBF7"/><rect x="6" y="9" width="4" height="5"/>',
   quill: '<rect x="10" y="2" width="3" height="3"/><rect x="8" y="4" width="4" height="3"/><rect x="6" y="6" width="4" height="3"/><rect x="5" y="9" width="3" height="2"/><rect x="4" y="11" width="2" height="2"/><rect x="3" y="13" width="1" height="1"/>',
   moon: '<rect x="6" y="2" width="4" height="2"/><rect x="4" y="4" width="3" height="8"/><rect x="6" y="12" width="4" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="7" y="10" width="2" height="2"/>',
-  shield: '<rect x="3" y="3" width="10" height="6"/><rect x="4" y="9" width="8" height="2"/><rect x="5" y="11" width="6" height="2"/><rect x="7" y="13" width="2" height="1"/><rect x="7" y="5" width="2" height="5" fill="#FCF9F2"/>',
-  compass: '<rect x="6" y="2" width="4" height="1"/><rect x="6" y="13" width="4" height="1"/><rect x="2" y="6" width="1" height="4"/><rect x="13" y="6" width="1" height="4"/><rect x="4" y="4" width="8" height="8"/><rect x="6" y="6" width="4" height="4" fill="#FCF9F2"/><rect x="8" y="5" width="2" height="2"/>',
-  crystal: '<rect x="7" y="2" width="2" height="2"/><rect x="5" y="4" width="6" height="3"/><rect x="4" y="7" width="8" height="3"/><rect x="5" y="10" width="6" height="2"/><rect x="7" y="12" width="2" height="2"/><rect x="6" y="5" width="2" height="4" fill="#FCF9F2"/>',
-  leaf: '<rect x="8" y="3" width="4" height="2"/><rect x="6" y="5" width="6" height="3"/><rect x="5" y="8" width="5" height="3"/><rect x="4" y="11" width="3" height="2"/><rect x="3" y="13" width="2" height="1"/>'
+  shield: '<rect x="3" y="3" width="10" height="6"/><rect x="4" y="9" width="8" height="2"/><rect x="5" y="11" width="6" height="2"/><rect x="7" y="13" width="2" height="1"/><rect x="7" y="5" width="2" height="5" fill="#FCFBF7"/>',
+  compass: '<rect x="6" y="2" width="4" height="1"/><rect x="6" y="13" width="4" height="1"/><rect x="2" y="6" width="1" height="4"/><rect x="13" y="6" width="1" height="4"/><rect x="4" y="4" width="8" height="8"/><rect x="6" y="6" width="4" height="4" fill="#FCFBF7"/><rect x="8" y="5" width="2" height="2"/>',
+  key: '<rect x="4" y="3" width="5" height="2"/><rect x="3" y="5" width="2" height="3"/><rect x="8" y="5" width="2" height="3"/><rect x="4" y="8" width="5" height="2"/><rect x="9" y="6" width="5" height="2"/><rect x="11" y="8" width="2" height="2"/><rect x="13" y="8" width="1" height="2"/>'
 };
 
-const renderEmblem = (key = 'sprout') => {
+const renderEmblem = (key = 'sprout', labelName = '') => {
+  if (key === 'monogram') {
+    const ch = (String(labelName || '?').trim().charAt(0) || '?').toUpperCase();
+    return `<span>${ch}</span>`;
+  }
   const k = EMBLEM_SVGS[key] ? key : 'sprout';
   return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">${EMBLEM_SVGS[k]}</svg>`;
 };
 
-const LOCK_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" shape-rendering="crispEdges" fill="currentColor"><rect x="5" y="2" width="6" height="2"/><rect x="4" y="4" width="2" height="3"/><rect x="10" y="4" width="2" height="3"/><rect x="3" y="7" width="10" height="7"/><rect x="7" y="9" width="2" height="3" fill="var(--card)"/></svg>';
-const UNLOCK_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" shape-rendering="crispEdges" fill="currentColor"><rect x="5" y="2" width="6" height="2"/><rect x="10" y="4" width="2" height="3"/><rect x="3" y="7" width="10" height="7"/><rect x="7" y="9" width="2" height="3" fill="var(--card)"/></svg>';
-
-/* ===== STORAGE, CURATOR STATE & CONSTANTS ===== */
-const K = 'annex_v3';
+/* ===== STORAGE, STATE & CONSTANTS ===== */
+const STORAGE_KEY = 'annex_archive_v3';
+const THEME_KEY = 'annex_theme_pref';
 const CURATOR_SESSION_KEY = 'annex_curator_unlocked';
-const PAL = ['#9CAF88', '#D9A7A0', '#E5D394', '#B8AED0', '#E2B49A', '#99BCC4', '#C5B398', '#B1CCA2'];
+
+const PAL = ['#8FA382', '#D9A7A0', '#E5D394', '#B8AED0', '#E2B49A', '#99BCC4', '#C5B398', '#B1CCA2'];
 const PN = ['Sage', 'Rose', 'Butter', 'Lavender', 'Peach', 'Sky', 'Sand', 'Mint'];
 const CATS = ['Social Circle', 'Friendship Group', 'Project Team', 'Event Committee', 'Organisation', 'Collaboration'];
 const SCATS = ['Historical Event', 'Competition', 'Collaboration', 'Major Development', 'Achievement', 'General Incident'];
@@ -921,28 +926,24 @@ const NAV = [
   ['groups', 'Groups & Affiliations'],
   ['chron', 'Chronicles'],
   ['timeline', 'Timeline'],
-  ['about', 'Colophon']
+  ['about', 'About']
 ];
 const KEY = { char: 'chars', class: 'classes', group: 'groups', story: 'stories' };
 
-const FLOWER = '<svg viewBox="0 0 7 7" width="38" shape-rendering="crispEdges" aria-hidden="true"><g fill="#D9A7A0"><rect x="3" y="0" width="1" height="3"/><rect x="2" y="1" width="3" height="1"/></g><rect x="3" y="1" width="1" height="1" fill="#E5D394"/><g fill="#9CAF88"><rect x="3" y="3" width="1" height="4"/><rect x="1" y="5" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/></g></svg>';
+const FLOWER = '<svg viewBox="0 0 7 7" width="38" shape-rendering="crispEdges" aria-hidden="true"><g fill="#D9A7A0"><rect x="3" y="0" width="1" height="3"/><rect x="2" y="1" width="3" height="1"/></g><rect x="3" y="1" width="1" height="1" fill="#E5D394"/><g fill="#8FA382"><rect x="3" y="3" width="1" height="4"/><rect x="1" y="5" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/></g></svg>';
 
-/* Load embedded seed first, then merge local curator edits if present */
-const getEmbeddedSeed = () => {
-  try {
-    const el = document.getElementById('archive-seed');
-    if (el && el.textContent.trim()) return JSON.parse(el.textContent);
-  } catch (e) {}
-  return {
-    settings: { sub: 'A living record of characters, rooms, circles & chronicles.', acc: '#9CAF88', theme: 'auto', curatorPass: '', updatedAt: '' },
-    classes: [], chars: [], groups: [], rels: [], stories: []
-  };
+const formatToday = () => {
+  const d = new Date();
+  const day = String(d.getDate()).padStart(2, '0');
+  const mon = d.toLocaleString('en-GB', { month: 'short' });
+  const yr = d.getFullYear();
+  return `${day} ${mon} ${yr}`;
 };
 
+/* Load local drafts if present; otherwise load bundled ARCHIVE_DATA */
 let db;
-const embedded = getEmbeddedSeed();
 try {
-  const localRaw = localStorage.getItem(K);
+  const localRaw = localStorage.getItem(STORAGE_KEY);
   if (localRaw) {
     const parsed = JSON.parse(localRaw);
     if (parsed && Array.isArray(parsed.chars)) db = parsed;
@@ -950,24 +951,22 @@ try {
 } catch (e) {}
 
 if (!db) {
-  db = embedded;
+  db = JSON.parse(JSON.stringify(ARCHIVE_DATA));
 }
+if (!db.settings) db.settings = { sub: 'A curated record of characters, rooms, groups, and chronicles.' };
+if (!db.lastUpdated) db.lastUpdated = ARCHIVE_DATA.lastUpdated || formatToday();
 
-/* Curator Mode state: unlocked via #admin in URL or footer toggle */
-let isCurator = sessionStorage.getItem(CURATOR_SESSION_KEY) === '1' || location.hash.toLowerCase().includes('admin');
-if (isCurator) {
-  sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
-}
+/* Curator Mode: strictly locked by default for all visitors */
+let isCurator = sessionStorage.getItem(CURATOR_SESSION_KEY) === '1';
 
 const save = () => {
-  db.settings.updatedAt = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  db.lastUpdated = formatToday();
   try {
-    localStorage.setItem(K, JSON.stringify(db));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     const badge = $('#save-badge');
     const txt = $('#save-text');
     if (badge && txt) {
-      const now = new Date();
-      const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       txt.textContent = `Saved ${time}`;
       badge.classList.add('flash');
       clearTimeout(save.t);
@@ -991,7 +990,7 @@ const toast = m => {
   t.textContent = m;
   t.hidden = false;
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => { t.hidden = true; }, 2800);
+  toast.t = setTimeout(() => { t.hidden = true; }, 2900);
 };
 
 const empty = m => `<p class="empty">${m}</p>`;
@@ -999,8 +998,8 @@ const grid = (a, f, m) => a.length ? `<div class="grid">${a.map(f).join('')}</di
 const ul = s => lines(s).length ? `<ul>${lines(s).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : empty('Nothing documented yet.');
 const nf = () => empty('Record not found in the archive.') + '<div class="row"><a class="btn" href="#home">Return home</a></div>';
 
-const av = (item, fallbackKey = 'sprout') => `<span class="av" style="background:${item.color || PAL[0]}">${renderEmblem(item.icon || fallbackKey)}</span>`;
-const link = (t, x) => x ? `<a class="chip" style="--c:${x.color || '#EDE6D8'}" href="#${t}-${x.id}">${esc(x.name || x.title)}</a>` : '';
+const av = (item, fallbackKey = 'sprout') => `<span class="av" style="background:${item.color || PAL[0]}">${renderEmblem(item.icon || fallbackKey, item.name)}</span>`;
+const link = (t, x) => x ? `<a class="chip" style="--c:${x.color || '#EBE4D5'}" href="#${t}-${x.id}">${esc(x.name || x.title)}</a>` : '';
 const chips = (t, ids) => ids.length ? `<div class="row">${ids.map(i => link(t, get(KEY[t], i))).join('')}</div>` : '<p class="m">None linked.</p>';
 const opt = (a, v, all) => `<option value="">${all}</option>` + a.map(x => `<option value="${x.id}"${x.id === v ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
 
@@ -1187,7 +1186,7 @@ const char = i => {
     <div class="head">
       ${av(c, 'sprout')}
       <div>
-        <span class="m">Record CH-${c.id.slice(1, 6).toUpperCase()} · ${PN[PAL.indexOf(c.color)] || 'Archival'}</span>
+        <span class="m">Record CH-${c.id.slice(1, 6).toUpperCase()} &middot; ${PN[PAL.indexOf(c.color)] || 'Archival'}</span>
         <h1>${esc(c.name)}</h1>
         <p style="margin:0">${esc(c.bio)}</p>
       </div>
@@ -1363,7 +1362,7 @@ const story = i => {
   return `<div class="prof">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
       <span class="tag">${esc(s.cat)}</span>
-      <span class="m">Record ST-${s.id.slice(1, 6).toUpperCase()} · ${esc(s.date || 'Undated')}</span>
+      <span class="m">Record ST-${s.id.slice(1, 6).toUpperCase()} &middot; ${esc(s.date || 'Undated')}</span>
     </div>
     <h1>${esc(s.title)}</h1>
     ${s.summary ? `<p style="font-size:1.06rem;color:var(--mute)"><em>${autolink(s.summary)}</em></p>` : ''}
@@ -1423,73 +1422,65 @@ const timeline = () => {
   </div>`).join('') : empty(db.stories.length ? 'No stories match this filter.' : 'No stories on the timeline yet.')}`;
 };
 
-/* ===== COLOPHON (Public Archive Info + Curator Publishing Suite) ===== */
+/* ===== ABOUT PAGE (Clean Metadata + Curator Publishing Panel) ===== */
 const about = () => {
-  const totalRecords = db.chars.length + db.classes.length + db.groups.length + db.stories.length;
   const allTags = allArchiveTags();
 
-  return `<h1>Colophon &amp; Archive Notes</h1>
+  return `<h1>About the Archive</h1>
   <div class="prof" style="margin-top:14px">
-    <h2 style="margin-top:0;border:0;padding:0">About Annex Archive</h2>
+    <h2 style="margin-top:0;border:0;padding:0">Overview</h2>
     <p>${esc(db.settings.sub)}</p>
-    <p class="m">Annex Archive is a self-contained digital compendium preserving character biographies, room rosters, group affiliations, and chronological histories. All entries are interconnected through cross-referenced tags and automatic prose linking.</p>
+    <p class="m">Annex Archive preserves character biographies, room rosters, group affiliations, and chronological histories in a single interconnected folio. Mentioning a character, room, or group inside any story automatically links to their record.</p>
 
     <div class="meta-grid">
       <div class="meta-item">
-        <small>Edition &amp; Format</small>
-        <strong>Standalone Archival Folio v3.0</strong>
-      </div>
-      <div class="meta-item">
         <small>Last Updated</small>
-        <strong>${esc(db.settings.updatedAt || 'Initial Edition')}</strong>
+        <strong>${esc(db.lastUpdated || formatToday())}</strong>
       </div>
       <div class="meta-item">
-        <small>Catalogued Entries</small>
-        <strong>${totalRecords} Record${totalRecords === 1 ? '' : 's'} &middot; ${allTags.length} Tag${allTags.length === 1 ? '' : 's'}</strong>
+        <small>Curator</small>
+        <strong>${esc(db.settings.sub)}</strong>
       </div>
       <div class="meta-item">
-        <small>Access Status</small>
-        <strong>${isCurator ? 'Curator Mode (Editable)' : 'Public Reader View (Read-Only)'}</strong>
+        <small>Archive Index</small>
+        <strong>${db.chars.length} Characters &middot; ${db.classes.length} Classes &middot; ${db.groups.length} Groups &middot; ${db.stories.length} Chronicles</strong>
       </div>
     </div>
 
-    <h2>Archive Guidelines &amp; Privacy</h2>
+    <h2>Archive Guidelines</h2>
     <ul>
-      <li><strong>Fictional Records Only:</strong> Characters, rooms, and events documented here are creative works. Real personal data, addresses, or private contact details are excluded.</li>
-      <li><strong>Navigation Tips:</strong> Use the top search bar to jump to any entry or tag instantly, or click highlighted names inside story accounts to visit linked profiles.</li>
+      <li><strong>Fictional Records Only:</strong> Entries documented here are creative works. Real personal information, addresses, or private contact details are excluded.</li>
+      <li><strong>Search &amp; Tags:</strong> Use the top search bar to locate any entry instantly, or click any <code>#tag</code> badge to filter related profiles and stories.</li>
     </ul>
   </div>
 
   ${isCurator ? `
   <div class="prof" style="margin-top:22px;--c:var(--acc)">
-    <h2 style="margin-top:0">Curator Publishing &amp; Appearance</h2>
-    <p class="m">You are currently in <strong>Curator Mode</strong>. Changes auto-save to this browser. When you are ready to publish your updates to GitHub Pages for visitors to see, download the bundled <code>index.html</code> below and upload it to your repository.</p>
+    <h2 style="margin-top:0">Curator Publishing &amp; Backup</h2>
+    <p class="m">Your changes are currently saved locally in this browser. To make them visible to everyone visiting your GitHub Pages site, click <strong>Download Updated index.html</strong> below and upload that file to replace the old <code>index.html</code> in your GitHub repository.</p>
 
-    <div class="f"><span>Archive Tagline</span><input id="s-sub" value="${esc(db.settings.sub)}"></div>
+    <div class="f"><span>Curator Subtitle / Note</span><input id="s-sub" value="${esc(db.settings.sub)}"></div>
     <div class="row">
-      <div class="f" style="margin:0"><span>Accent Colour</span><input id="s-acc" type="color" value="${db.settings.acc}" style="width:76px;height:38px;padding:3px"></div>
-      <div class="f" style="margin:0;flex:1;min-width:200px"><span>Optional Curator Passcode (leave blank for 1-click unlock)</span><input id="s-pass" type="password" placeholder="Optional passcode..." value="${esc(db.settings.curatorPass || '')}"></div>
-    </div>
-    <div class="row" style="margin-top:14px">
-      <button class="btn pri" data-act="save-set">Save Archive Settings</button>
+      <button class="btn pri" data-act="save-set">Save Subtitle</button>
     </div>
 
     <hr>
     <h3>Publish to GitHub Pages</h3>
-    <p class="m">Generates a complete, self-contained <code>index.html</code> with all your current characters, rooms, groups, and stories baked inside—locked in read-only mode for visitors.</p>
+    <p class="m">Bundles all your current characters, classes, groups, and stories directly inside a clean read-only <code>index.html</code> file stamped with today's date (${esc(formatToday())}).</p>
     <div class="row">
       <button class="btn pri" data-act="publish-html">Download Updated index.html</button>
-      <button class="btn" data-act="download-backup">Download JSON Backup</button>
+      <button class="btn" data-act="sync-live">Clear Local Drafts (Sync with Live Site)</button>
     </div>
 
     <hr>
-    <h3>Import / Restore Data</h3>
+    <h3>JSON Backup &amp; Restore</h3>
     <textarea id="io" style="min-height:110px" placeholder="Paste backup JSON here to restore..." aria-label="Archive JSON"></textarea>
     <div class="row">
-      <input type="file" id="fi" accept=".json" aria-label="Choose JSON file" style="max-width:280px">
-      <button class="btn" data-act="export">Show JSON</button>
+      <input type="file" id="fi" accept=".json" aria-label="Choose JSON file" style="max-width:260px">
+      <button class="btn" data-act="download-backup">Download JSON</button>
+      <button class="btn" data-act="export">Copy JSON</button>
       <button class="btn" data-act="import">Import JSON</button>
-      <button class="btn warn" data-act="reset">Wipe All Data</button>
+      <button class="btn warn" data-act="reset">Wipe All Entries</button>
     </div>
   </div>` : ''}`;
 };
@@ -1498,7 +1489,7 @@ const about = () => {
 const fld = (l, h) => `<div class="f"><span>${l}</span>${h}</div>`;
 const checks = (n, a, sel, lab = x => x.name) => `<div class="chk">${a.map(x => `<label><input type="checkbox" name="${n}" value="${x.id}"${(sel || []).includes(x.id) ? ' checked' : ''}> ${esc(lab(x))}</label>`).join('') || '<span class="m">None created yet</span>'}</div>`;
 const swColor = v => `<div class="sws">${PAL.map((p, i) => `<label title="${PN[i]}"><input type="radio" name="color" value="${p}"${p === (v || PAL[0]) ? ' checked' : ''}><i style="background:${p}"></i></label>`).join('')}</div>`;
-const swEmblem = (v, def) => `<div class="sws">${EMBLEM_KEYS.map(k => `<label title="${EMBLEM_LABELS[k]}"><input type="radio" name="icon" value="${k}"${k === (v || def) ? ' checked' : ''}><i>${renderEmblem(k)}</i></label>`).join('')}</div>`;
+const swEmblem = (v, def, sampleName = 'A') => `<div class="sws">${EMBLEM_KEYS.map(k => `<label title="${EMBLEM_LABELS[k]}"><input type="radio" name="icon" value="${k}"${k === (v || def) ? ' checked' : ''}><i>${renderEmblem(k, sampleName)}</i></label>`).join('')}</div>`;
 const area = (n, v) => `<textarea name="${n}">${esc(v)}</textarea>`;
 
 function tagField(initialTags = []) {
@@ -1600,7 +1591,7 @@ function form(title, body, onSave) {
       closeM();
       save();
       route();
-      toast('Saved to archive');
+      toast('Saved locally');
     }
   };
   const f = $('#fm [name=name], #fm [name=title]');
@@ -1642,7 +1633,7 @@ function charForm(c = {}) {
   form(c.id ? 'Edit Character' : 'Add Character',
     fld('Character Name', `<div class="inl"><input name="name" maxlength="40" required value="${esc(c.name)}"><button type="button" class="btn" data-act="rand-char">Random Name</button></div>`) +
     fld('Card &amp; Emblem Colour', swColor(c.color)) +
-    fld('Emblem', swEmblem(c.icon, 'sprout')) +
+    fld('Emblem (or Initial Monogram)', swEmblem(c.icon, 'sprout', c.name || 'A')) +
     fld('Class', `<select name="classId" id="cls">
       ${db.classes.map(k => `<option value="${k.id}"${k.id === c.classId ? ' selected' : ''}>${esc(k.name)}</option>`).join('')}
       <option value=""${!c.classId ? ' selected' : ''}>No class</option>
@@ -1710,7 +1701,7 @@ function classForm(k = {}) {
     fld('Class Name', `<div class="inl"><input name="name" required placeholder="e.g. Solarium Room" value="${esc(k.name)}"><button type="button" class="btn" data-act="rand-class">Random Room</button></div>`) +
     fld('Description', area('desc', k.desc)) +
     fld('Colour', swColor(k.color)) +
-    fld('Emblem', swEmblem(k.icon, 'book')),
+    fld('Emblem', swEmblem(k.icon, 'book', k.name || 'R')),
     fd => {
       const name = fd.get('name').trim();
       if (!name) return 'Please name the class.';
@@ -1735,7 +1726,7 @@ function groupForm(g = {}) {
     fld('Category (choose or type your own)', `<input name="cat" list="gc" value="${esc(g.cat || CATS[0])}"><datalist id="gc">${CATS.map(c => `<option value="${c}">`).join('')}</datalist>`) +
     fld('Description', area('desc', g.desc)) +
     fld('Colour', swColor(g.color)) +
-    fld('Emblem', swEmblem(g.icon, 'lantern')) +
+    fld('Emblem', swEmblem(g.icon, 'lantern', g.name || 'G')) +
     fld('Members', checks('members', db.chars, g.members)) +
     fld('Related Groups', checks('rel', others, rel)) +
     fld('Significant Events or Contributions (one per line)', area('events', g.events)),
@@ -1768,7 +1759,7 @@ function groupForm(g = {}) {
 function storyForm(s = {}) {
   form(s.id ? 'Edit Story' : 'Add Story',
     fld('Story Title', `<input name="title" required value="${esc(s.title)}">`) +
-    fld('Date or Period (e.g. 2024 or 2024-05 for chronological sorting)', `<input name="date" value="${esc(s.date)}">`) +
+    fld('Date or Period (e.g. 2026 or 2026-12 for chronological sorting)', `<input name="date" value="${esc(s.date)}">`) +
     fld('Category', `<select name="cat">${SCATS.map(c => `<option${c === s.cat ? ' selected' : ''}>${c}</option>`).join('')}</select>`) +
     fld('Short Summary', `<input name="summary" value="${esc(s.summary)}">`) +
     fld('Full Account (mentions of characters, classes & groups auto-link)', area('desc', s.desc)) +
@@ -1795,17 +1786,47 @@ function storyForm(s = {}) {
   );
 }
 
-/* ===== SELF-BUNDLING GITHUB PAGES PUBLISHER ===== */
+/* ===== CURATOR PASSCODE UNLOCK MODAL ===== */
+function promptCuratorUnlock() {
+  if (isCurator) return;
+  $('#md').innerHTML = `<form id="unlock-fm">
+    <h2>Curator Verification</h2>
+    <p class="m">Enter the curator passcode to unlock editing and publishing tools for this session.</p>
+    <div class="f"><span>Passcode</span><input type="password" id="pass-in" required autocomplete="current-password"></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row">
+      <button class="btn pri">Unlock</button>
+      <button type="button" class="btn" data-act="close">Cancel</button>
+    </div>
+  </form>`;
+  $('#ov').hidden = false;
+  const inp = $('#pass-in');
+  inp && inp.focus();
+
+  $('#unlock-fm').onsubmit = e => {
+    e.preventDefault();
+    if (inp.value === CURATOR_PASS) {
+      isCurator = true;
+      sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
+      closeM();
+      applyCuratorUI();
+      route();
+      toast('Curator Mode unlocked');
+    } else {
+      $('#err').textContent = 'Incorrect passcode.';
+      inp.select();
+    }
+  };
+}
+
+/* ===== 1-CLICK GITHUB PAGES SELF-BUNDLING PUBLISHER ===== */
 function downloadBundledHtml() {
   try {
-    db.settings.updatedAt = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    db.lastUpdated = formatToday();
     save();
+
+    /* Clone document cleanly so transient UI state is stripped for public visitors */
     const docClone = document.documentElement.cloneNode(true);
-    /* Reset transient runtime UI states on the cloned DOM so visitors load cleanly */
-    const seedEl = docClone.querySelector('#archive-seed');
-    if (seedEl) {
-      seedEl.textContent = '\n' + JSON.stringify(db, null, 2) + '\n';
-    }
     const ov = docClone.querySelector('#ov');
     if (ov) { ov.hidden = true; ov.querySelector('#md').innerHTML = ''; }
     const sr = docClone.querySelector('#sr');
@@ -1814,13 +1835,22 @@ function downloadBundledHtml() {
     if (tst) { tst.hidden = true; tst.textContent = ''; }
     const topBar = docClone.querySelector('#top-curator-bar');
     if (topBar) topBar.hidden = true;
-    const cBtn = docClone.querySelector('#curator-btn');
-    if (cBtn) cBtn.classList.remove('active');
-    const cLbl = docClone.querySelector('#curator-label');
-    if (cLbl) cLbl.textContent = 'Curator Mode: Locked';
+    const cPill = docClone.querySelector('#curator-pill');
+    if (cPill) cPill.hidden = true;
+    const mainEl = docClone.querySelector('#main');
+    if (mainEl) mainEl.innerHTML = '';
 
-    const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
-    const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+    let rawHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+    const serialized = JSON.stringify(db).replace(/<\/script/gi, '<\\/script');
+    const markerRegex = /\/\*__DATA_START__\*\/[\s\S]*?\/\*__DATA_END__\*\//;
+
+    if (!markerRegex.test(rawHtml)) {
+      throw new Error('Data marker missing');
+    }
+
+    rawHtml = rawHtml.replace(markerRegex, `/*__DATA_START__*/${serialized}/*__DATA_END__*/`);
+
+    const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1829,9 +1859,9 @@ function downloadBundledHtml() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('Downloaded index.html — upload this file to GitHub to publish!');
+    toast('Downloaded index.html — upload it to GitHub to publish!');
   } catch (e) {
-    toast('Could not generate HTML bundle. Use Download JSON Backup instead.');
+    toast('Could not generate HTML bundle. Use Download JSON instead.');
   }
 }
 
@@ -1899,61 +1929,35 @@ const A = {
     else { F.tag = tag; location.hash = 'chars'; }
   },
   'toggle-theme': () => {
-    const order = ['auto', 'light', 'dark'];
-    const cur = db.settings.theme || 'auto';
-    db.settings.theme = order[(order.indexOf(cur) + 1) % order.length];
-    save();
-    applySet();
+    const cur = getActiveTheme();
+    const next = cur === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme();
   },
-  'toggle-curator': () => {
-    if (isCurator) {
-      isCurator = false;
-      sessionStorage.removeItem(CURATOR_SESSION_KEY);
-      applyCuratorUI();
-      route();
-      toast('Switched to Read-Only Visitor View');
-    } else {
-      const pass = db.settings.curatorPass;
-      if (pass) {
-        $('#md').innerHTML = `<form id="unlock-fm">
-          <h2>Unlock Curator Mode</h2>
-          <p class="m">Enter your curator passcode to enable editing and publishing tools.</p>
-          <div class="f"><span>Passcode</span><input type="password" id="pass-in" required autofocus></div>
-          <p class="err" id="err"></p>
-          <div class="row"><button class="btn pri">Unlock</button><button type="button" class="btn" data-act="close">Cancel</button></div>
-        </form>`;
-        $('#ov').hidden = false;
-        $('#unlock-fm').onsubmit = e => {
-          e.preventDefault();
-          if ($('#pass-in').value === pass) {
-            isCurator = true;
-            sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
-            closeM();
-            applyCuratorUI();
-            route();
-            toast('Curator Mode unlocked');
-          } else {
-            $('#err').textContent = 'Incorrect passcode.';
-          }
-        };
-      } else {
-        isCurator = true;
-        sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
-        applyCuratorUI();
-        route();
-        toast('Curator Mode unlocked');
-      }
+  'lock-curator': () => {
+    isCurator = false;
+    sessionStorage.removeItem(CURATOR_SESSION_KEY);
+    if (location.hash.toLowerCase().startsWith('#admin')) {
+      history.replaceState(null, '', '#home');
     }
+    applyCuratorUI();
+    route();
+    toast('Curator Mode locked — viewing as public visitor');
   },
   'save-set': () => {
     db.settings.sub = $('#s-sub').value.trim() || db.settings.sub;
-    db.settings.acc = $('#s-acc').value;
-    db.settings.curatorPass = $('#s-pass').value;
     save();
     applySet();
-    toast('Archive settings updated');
+    route();
+    toast('Subtitle updated');
   },
   'publish-html': downloadBundledHtml,
+  'sync-live': () => ask('Discard local browser drafts and reload the live published version?', () => {
+    localStorage.removeItem(STORAGE_KEY);
+    db = JSON.parse(JSON.stringify(ARCHIVE_DATA));
+    applySet();
+    toast('Synced with live site data');
+  }),
   'download-backup': () => {
     try {
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
@@ -1978,9 +1982,10 @@ const A = {
   import: () => {
     try {
       const p = JSON.parse($('#io').value);
-      if (!['chars', 'classes', 'groups', 'stories', 'rels', 'settings'].every(k => k in p)) throw 0;
-      ask('Importing replaces everything currently in your archive. Continue?', () => {
+      if (!['chars', 'classes', 'groups', 'stories', 'rels'].every(k => k in p)) throw 0;
+      ask('Importing replaces your current local draft. Continue?', () => {
         db = p;
+        if (!db.settings) db.settings = { sub: 'A curated record of characters, rooms, groups, and chronicles.' };
         applySet();
         location.hash = 'home';
       });
@@ -1988,8 +1993,9 @@ const A = {
       toast('Invalid Annex Archive JSON format.');
     }
   },
-  reset: () => ask('Wipe all characters, classes, groups, and stories from this browser?', () => {
+  reset: () => ask('Wipe all characters, classes, groups, and stories from your local draft?', () => {
     db = {
+      lastUpdated: formatToday(),
       settings: db.settings,
       classes: [], chars: [], groups: [], rels: [], stories: []
     };
@@ -2008,8 +2014,14 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.sbox')) $('#sr').hidden = true;
 });
 
+/* Keyboard shortcut Ctrl+Shift+E (or Cmd+Shift+E) to unlock Curator Mode */
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeM();
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+    e.preventDefault();
+    if (!isCurator) promptCuratorUnlock();
+    else toast('Curator Mode is already active');
+  }
 });
 
 document.addEventListener('input', e => {
@@ -2033,13 +2045,13 @@ document.addEventListener('change', e => {
     const r = new FileReader();
     r.onload = () => {
       $('#io').value = r.result;
-      toast('Backup file loaded into box — click "Import JSON" to apply');
+      toast('Backup file loaded — click "Import JSON" to apply');
     };
     r.readAsText(t.files[0]);
   }
 });
 
-/* Global search grouped by entity type + tags */
+/* Global search grouped by entity type */
 function search(q) {
   q = q.toLowerCase().trim();
   if (!q) return '';
@@ -2057,13 +2069,11 @@ function search(q) {
 /* Router */
 function route() {
   const rawHash = location.hash.slice(1);
-  if (rawHash.toLowerCase() === 'admin') {
-    if (!isCurator && !db.settings.curatorPass) {
-      isCurator = true;
-      sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
-      applyCuratorUI();
-    }
+  if (rawHash.toLowerCase().startsWith('admin')) {
     history.replaceState(null, '', '#home');
+    if (!isCurator) {
+      setTimeout(promptCuratorUnlock, 60);
+    }
   }
   const h = (location.hash.slice(1) || 'home');
   const [t, ...r] = h.split('-');
@@ -2080,30 +2090,34 @@ function route() {
   window.scrollTo(0, 0);
 }
 
-function applySet() {
-  document.documentElement.style.setProperty('--acc', db.settings.acc || '#9CAF88');
-  const th = db.settings.theme || 'auto';
-  if (th === 'auto') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme', th);
+function getActiveTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === 'light' || saved === 'dark') return saved;
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
-  if ($('#theme-btn')) $('#theme-btn').textContent = `Theme: ${th.charAt(0).toUpperCase() + th.slice(1)}`;
+function applyTheme() {
+  const active = getActiveTheme();
+  document.documentElement.setAttribute('data-theme', active);
+  const btn = $('#theme-btn');
+  if (btn) btn.textContent = active === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+}
+
+function applySet() {
   if ($('#nav-sub')) $('#nav-sub').textContent = db.settings.sub;
 }
 
 function applyCuratorUI() {
   const topBar = $('#top-curator-bar');
-  const btn = $('#curator-btn');
-  const lbl = $('#curator-label');
-  const ico = $('#curator-icon');
+  const pill = $('#curator-pill');
   if (topBar) topBar.hidden = !isCurator;
-  if (btn) btn.classList.toggle('active', isCurator);
-  if (lbl) lbl.textContent = isCurator ? 'Curator Mode: Active' : 'Curator Mode: Locked';
-  if (ico) ico.innerHTML = isCurator ? UNLOCK_SVG : LOCK_SVG;
+  if (pill) pill.hidden = !isCurator;
 }
 
 $('#nav').innerHTML = NAV.map(([h, l]) => `<a class="nav-link" href="#${h}"><span class="nav-dot"></span>${l}</a>`).join('');
 
 addEventListener('hashchange', route);
+applyTheme();
 applySet();
 applyCuratorUI();
 route();
