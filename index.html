@@ -8,22 +8,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-/* ===== DESIGN TOKENS: Gentle, warm archival palette ===== */
+/* ===== DESIGN TOKENS: Warm Archival Parchment & Soft Charcoal ===== */
 :root {
   --bg: #F6F2E9;
   --bg2: #EDE6D8;
   --card: #FCF9F2;
-  --ink: #4A4238;
+  --ink: #463E35;
   --mute: #7A7062;
-  --border: #C8BEB0;
+  --border: #CFC5B7;
   --border-strong: #9E9282;
   --acc: #9CAF88;
   --acc-soft: rgba(156, 175, 136, 0.22);
-  --sh: rgba(74, 66, 56, 0.12);
-  --sh-hover: rgba(74, 66, 56, 0.2);
-  --dk: #352F27;
+  --sh: rgba(70, 62, 53, 0.11);
+  --sh-hover: rgba(70, 62, 53, 0.19);
+  --dk: #312B24;
   --warn: #D9A7A0;
-  --dot: rgba(158, 146, 130, 0.22);
+  --dot: rgba(158, 146, 130, 0.2);
   --font-serif: 'Lora', Georgia, Cambria, serif;
   --font-retro: 'Press Start 2P', monospace;
   box-sizing: border-box;
@@ -33,30 +33,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #23201D;
-    --bg2: #2B2723;
-    --card: #2F2B26;
+    --bg: #211E1B;
+    --bg2: #2A2622;
+    --card: #2E2A25;
     --ink: #E6DFD3;
     --mute: #A3998B;
-    --border: #4A433B;
-    --border-strong: #685F54;
+    --border: #484139;
+    --border-strong: #6A6055;
     --sh: rgba(0, 0, 0, 0.28);
-    --sh-hover: rgba(0, 0, 0, 0.42);
-    --dot: rgba(163, 153, 139, 0.12);
+    --sh-hover: rgba(0, 0, 0, 0.44);
+    --dot: rgba(163, 153, 139, 0.11);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #23201D;
-  --bg2: #2B2723;
-  --card: #2F2B26;
+  --bg: #211E1B;
+  --bg2: #2A2622;
+  --card: #2E2A25;
   --ink: #E6DFD3;
   --mute: #A3998B;
-  --border: #4A433B;
-  --border-strong: #685F54;
+  --border: #484139;
+  --border-strong: #6A6055;
   --sh: rgba(0, 0, 0, 0.28);
-  --sh-hover: rgba(0, 0, 0, 0.42);
-  --dot: rgba(163, 153, 139, 0.12);
+  --sh-hover: rgba(0, 0, 0, 0.44);
+  --dot: rgba(163, 153, 139, 0.11);
 }
 
 *, *:before, *:after { box-sizing: inherit; }
@@ -76,33 +76,32 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ===== TYPOGRAPHY: Retro Pixel + Literary Serif ===== */
-h1, .logo, .stat b {
+/* ===== TYPOGRAPHY ===== */
+h1, .brand, .stat b {
   font-family: var(--font-retro);
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: 0.02em;
 }
 
-h1 { font-size: clamp(0.95rem, 2.2vw, 1.3rem); margin: 0 0 0.5em; }
+h1 { font-size: clamp(0.92rem, 2.1vw, 1.25rem); margin: 0 0 0.45em; }
 h2 {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.22rem;
-  margin: 1.75em 0 0.65em;
-  padding-bottom: 0.3em;
+  font-size: 1.2rem;
+  margin: 1.8em 0 0.7em;
+  padding-bottom: 0.32em;
   border-bottom: 1px solid var(--border);
-  color: var(--ink);
 }
 h3 {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.08rem;
-  margin: 0.45em 0 0.15em;
+  margin: 0.4em 0 0.15em;
 }
 h4 {
   font-family: var(--font-retro);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   color: var(--mute);
   margin: 0.9em 0 0.4em;
   text-transform: uppercase;
@@ -111,13 +110,13 @@ h4 {
 a { color: inherit; transition: color 0.15s ease; }
 .m { color: var(--mute); font-size: 0.88rem; }
 
-/* ===== NAVIGATION SIDEBAR ===== */
+/* ===== SIDEBAR NAVIGATION (Single Brand Location on Desktop) ===== */
 nav {
-  width: 245px;
+  width: 248px;
   flex: none;
   background: var(--bg2);
   border-right: 1.5px solid var(--border);
-  padding: 20px 14px;
+  padding: 22px 14px 18px;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -127,16 +126,27 @@ nav {
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-nav .logo {
-  font-size: 0.72rem;
-  margin-bottom: 16px;
-  padding: 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.brand-box {
+  padding: 4px 10px 14px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-size: 0.74rem;
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-sub {
+  display: block;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--mute);
+  margin-top: 6px;
+  line-height: 1.4;
 }
 
-nav a {
+nav a.nav-link {
   text-decoration: none;
   padding: 9px 12px;
   border: 1.5px solid transparent;
@@ -148,32 +158,29 @@ nav a {
   gap: 10px;
   transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-nav a:hover {
+nav a.nav-link:hover {
   background: var(--card);
   border-color: var(--border);
   transform: translateX(2px);
 }
-
-nav a.on {
+nav a.nav-link.on {
   background: var(--card);
   border-color: var(--border-strong);
   box-shadow: 2px 2px 0 var(--sh);
 }
-
-nav a .nav-dot {
+nav a.nav-link .nav-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--border-strong);
   transition: background-color 0.2s, transform 0.2s;
 }
-nav a.on .nav-dot {
+nav a.nav-link.on .nav-dot {
   background: var(--acc);
   transform: scale(1.35);
 }
 
-.nav-tools {
+.nav-foot {
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--border);
@@ -182,39 +189,70 @@ nav a.on .nav-dot {
   gap: 8px;
 }
 
-.foot {
-  text-align: center;
+.curator-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
   font-size: 0.8rem;
-  font-style: italic;
+  background: var(--card);
+  border: 1px solid var(--border);
   color: var(--mute);
-  padding-top: 8px;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  transition: all 0.16s ease;
+}
+.curator-pill:hover { border-color: var(--border-strong); color: var(--ink); }
+.curator-pill.active {
+  background: var(--acc-soft);
+  border-color: var(--acc);
+  color: var(--ink);
+  font-weight: 600;
 }
 
-/* ===== HEADER & LAYOUT ===== */
+.foot-note {
+  text-align: center;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--mute);
+  padding-top: 4px;
+}
+
+/* ===== TOP SEARCH BAR ===== */
 .wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
 .top {
   display: flex;
   gap: 12px;
   align-items: center;
-  padding: 12px 24px;
+  padding: 12px 28px;
   border-bottom: 1.5px solid var(--border);
   background: var(--card);
-  flex-wrap: wrap;
   position: sticky;
   top: 0;
   z-index: 25;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.top .logo { font-size: 0.78rem; margin: 0; }
+.mob-brand { display: none; font-size: 0.72rem; text-decoration: none; }
+
+.sbox { flex: 1; max-width: 560px; position: relative; }
+
+.curator-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
 .save-badge {
   font-size: 0.78rem;
   color: var(--mute);
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 20px;
   display: inline-flex;
   align-items: center;
@@ -233,11 +271,9 @@ nav a.on .nav-dot {
   transform: scale(1.03);
 }
 
-.sbox { flex: 1; min-width: 200px; position: relative; }
-
 input, select, textarea {
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--ink);
   background: var(--card);
   border: 1.5px solid var(--border);
@@ -251,7 +287,7 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--border-strong);
   box-shadow: 0 0 0 3px var(--acc-soft);
 }
-textarea { min-height: 76px; resize: vertical; line-height: 1.6; }
+textarea { min-height: 78px; resize: vertical; line-height: 1.6; }
 input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--acc); }
 
 #sr {
@@ -279,10 +315,10 @@ input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--a
 #sr a:hover { background: var(--bg2); }
 
 main {
-  padding: 26px 28px 48px;
-  max-width: 1080px;
+  padding: 26px 28px 52px;
+  max-width: 1060px;
   width: 100%;
-  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ===== BUTTONS ===== */
@@ -313,9 +349,9 @@ main {
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--sh);
 }
-.btn.pri { background: var(--acc); color: var(--dk); border-color: rgba(53, 47, 39, 0.35); }
+.btn.pri { background: var(--acc); color: var(--dk); border-color: rgba(49, 43, 36, 0.35); }
 .btn.pri:hover { filter: brightness(1.03); }
-.btn.warn { background: var(--warn); color: var(--dk); border-color: rgba(53, 47, 39, 0.35); }
+.btn.warn { background: var(--warn); color: var(--dk); border-color: rgba(49, 43, 36, 0.35); }
 .btn.sm { padding: 5px 10px; font-size: 0.82rem; }
 
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -323,17 +359,17 @@ main {
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 
-/* ===== CARDS, HERO & MONOGRAM AVATARS ===== */
+/* ===== CARDS, HERO & PIXEL EMBLEM AVATARS ===== */
 .hero {
   background: var(--card);
   border: 1.5px solid var(--border);
   border-radius: 10px;
-  padding: 24px 26px;
+  padding: 22px 26px;
   box-shadow: 3px 3px 0 var(--sh);
   display: flex;
   gap: 20px;
   align-items: center;
-  border-top: 8px solid var(--acc);
+  border-top: 7px solid var(--acc);
 }
 
 .stats {
@@ -351,9 +387,11 @@ main {
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--mute);
+  text-decoration: none;
+  display: block;
   transition: transform 0.18s ease, border-color 0.18s ease;
 }
-.stat:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.stat:hover { transform: translateY(-2px); border-color: var(--border-strong); color: var(--ink); }
 .stat b {
   display: block;
   font-size: 1.15rem;
@@ -377,7 +415,7 @@ main {
   display: block;
   border-top: 6px solid var(--c, var(--acc));
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
-  animation: fadeSlideUp 0.25s ease backwards;
+  animation: fadeSlideUp 0.24s ease backwards;
 }
 a.card:hover {
   transform: translateY(-3px);
@@ -392,37 +430,37 @@ a.card:hover {
 }
 .head { display: flex; gap: 18px; align-items: center; }
 
-/* Monogram / Geometric Emblem Avatars (No Emojis) */
+/* Crisp Pixel SVG Emblem Badges */
 .av {
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1.5px solid rgba(53, 47, 39, 0.35);
-  border-radius: 8px;
-  font-family: var(--font-retro);
-  font-size: 0.85rem;
+  border: 1.5px solid rgba(49, 43, 36, 0.35);
+  border-radius: 9px;
   color: var(--dk);
   flex: none;
-  letter-spacing: -0.04em;
   user-select: none;
 }
-.head .av { width: 74px; height: 74px; font-size: 1.35rem; border-radius: 12px; }
+.av svg { width: 24px; height: 24px; display: block; }
+.head .av { width: 74px; height: 74px; border-radius: 12px; }
+.head .av svg { width: 40px; height: 40px; }
+
 .stack { display: flex; align-items: center; margin-top: 8px; }
 .stack .av {
   width: 28px;
   height: 28px;
-  font-size: 0.55rem;
   margin-right: -6px;
-  border-radius: 6px;
+  border-radius: 7px;
   box-shadow: 0 0 0 2px var(--card);
 }
+.stack .av svg { width: 15px; height: 15px; }
 
 /* ===== TAGS & CHIPS SYSTEM ===== */
 .tag, .chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   background: var(--bg2);
   color: var(--ink);
   border: 1px solid var(--border-strong);
@@ -434,7 +472,7 @@ a.card:hover {
   text-decoration: none;
   transition: all 0.15s ease;
 }
-.chip { background: var(--c, var(--bg2)); color: var(--dk); border-color: rgba(53, 47, 39, 0.35); }
+.chip { background: var(--c, var(--bg2)); color: var(--dk); border-color: rgba(49, 43, 36, 0.35); }
 .chip:hover { transform: translateY(-1px); filter: brightness(0.97); }
 
 button.tag, a.tag { cursor: pointer; font-family: var(--font-serif); }
@@ -446,7 +484,7 @@ button.tag:hover, a.tag:hover {
 .tag.active {
   background: var(--acc);
   color: var(--dk);
-  border-color: rgba(53, 47, 39, 0.45);
+  border-color: rgba(49, 43, 36, 0.45);
   font-weight: 700;
 }
 .tag-prefix { opacity: 0.6; font-size: 0.75rem; }
@@ -562,16 +600,16 @@ button.tag:hover, a.tag:hover {
 .sws i {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border: 1.5px solid var(--border-strong);
-  border-radius: 7px;
+  border-radius: 8px;
   font-style: normal;
-  font-family: var(--font-retro);
-  font-size: 0.65rem;
   color: var(--ink);
+  background: var(--bg);
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
+.sws i svg { width: 18px; height: 18px; }
 .sws i:hover { transform: translateY(-2px); }
 .sws input:checked + i {
   outline: 2px solid var(--ink);
@@ -579,11 +617,34 @@ button.tag:hover, a.tag:hover {
   transform: scale(1.06);
 }
 
+/* ===== COLOPHON META GRID ===== */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.meta-item {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.meta-item small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.74rem;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+.meta-item strong { font-size: 1rem; }
+
 /* ===== MODAL & TOAST ===== */
 #ov {
   position: fixed;
   inset: 0;
-  background: rgba(35, 32, 29, 0.48);
+  background: rgba(33, 30, 27, 0.5);
   backdrop-filter: blur(2px);
   display: grid;
   place-items: center;
@@ -626,7 +687,7 @@ button.tag:hover, a.tag:hover {
   padding: 28px 20px;
   border: 1.5px dashed var(--border-strong);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .tl {
@@ -650,7 +711,7 @@ button.tag:hover, a.tag:hover {
 
 .rl { padding-left: 20px; }
 .rl li { margin-bottom: 6px; }
-.x { background: none; border: 0; color: var(--mute); cursor: pointer; font-size: 0.9rem; padding: 2px 6px; }
+.x { background: none; border: 0; color: var(--mute); cursor: pointer; font-size: 0.85rem; padding: 2px 6px; text-decoration: underline; }
 .x:hover { color: var(--ink); }
 
 .net {
@@ -669,7 +730,7 @@ hr {
   margin: 22px 0;
 }
 
-/* ===== KEYFRAME ANIMATIONS ===== */
+/* ===== ANIMATIONS ===== */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fadeSlideUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -702,10 +763,11 @@ hr {
     border-bottom: 1.5px solid var(--border);
     padding: 8px 12px;
   }
-  nav .logo, .foot, .nav-tools { display: none; }
-  nav a { white-space: nowrap; padding: 6px 10px; font-size: 0.88rem; }
+  .brand-box, .nav-foot { display: none; }
+  .mob-brand { display: inline-block; }
+  nav a.nav-link { white-space: nowrap; padding: 6px 10px; font-size: 0.88rem; }
   .filters { grid-template-columns: 1fr 1fr; }
-  .top { padding: 10px 14px; position: static; }
+  .top { padding: 10px 14px; position: static; flex-wrap: wrap; }
   main { padding: 18px 16px 36px; }
   .hero { flex-direction: column; text-align: center; }
 }
@@ -721,28 +783,35 @@ hr {
 <body>
 
 <nav aria-label="Main">
-  <span class="logo">ANNEX ARCHIVE</span>
-  <div id="nav" style="display:contents"></div>
-  <div class="nav-tools">
-    <button type="button" class="btn sm" data-act="toggle-theme" id="theme-btn">Theme: Auto</button>
-    <button type="button" class="btn sm" data-act="download-backup">Download Backup (.json)</button>
+  <div class="brand-box">
+    <a href="#home" class="brand">ANNEX ARCHIVE</a>
+    <span class="brand-sub" id="nav-sub">A living record of characters, rooms, circles &amp; chronicles.</span>
   </div>
-  <div class="foot" id="foot"></div>
+  <div id="nav" style="display:contents"></div>
+  <div class="nav-foot">
+    <button type="button" class="btn sm" data-act="toggle-theme" id="theme-btn">Theme: Auto</button>
+    <button type="button" class="curator-pill" data-act="toggle-curator" id="curator-btn" title="Unlock editing tools for the archive curator">
+      <span id="curator-label">Curator Mode: Locked</span>
+      <span id="curator-icon" aria-hidden="true"></span>
+    </button>
+    <div class="foot-note">Every story leaves a footprint.</div>
+  </div>
 </nav>
 
 <div class="wrap">
   <header class="top">
-    <b class="logo">ANNEX ARCHIVE</b>
-    <span class="save-badge" id="save-badge" title="Changes automatically persist to your browser">
-      <span class="pulse-dot"></span>
-      <span id="save-text">Saved locally</span>
-    </span>
+    <a href="#home" class="brand mob-brand">ANNEX ARCHIVE</a>
     <div class="sbox">
       <input id="q" placeholder="Search characters, classes, groups, stories or tags..." autocomplete="off" aria-label="Global search">
       <div id="sr" hidden></div>
     </div>
-    <button class="btn sm" data-act="toggle-theme" id="theme-btn-top" title="Switch light or dark mode">Theme</button>
-    <button class="btn pri" data-act="add-char">+ Character</button>
+    <div class="curator-status" id="top-curator-bar" hidden>
+      <span class="save-badge" id="save-badge" title="Changes persist automatically in your browser">
+        <span class="pulse-dot"></span>
+        <span id="save-text">Saved locally</span>
+      </span>
+      <button class="btn pri sm" data-act="add-char">+ Character</button>
+    </div>
   </header>
   <main id="main"></main>
 </div>
@@ -752,28 +821,97 @@ hr {
 </div>
 <div id="toast" role="status" hidden></div>
 
-<script>
-/* ===== CLEAN SLATE SEED DATA: Empty collections, ready for your own world ===== */
-const SEED = () => ({
-  settings: {
-    sub: 'A quiet, personal record of characters, classes, circles, and chronicles.',
-    acc: '#9CAF88',
-    theme: 'auto',
-    names: 'Cedar,Juniper,Finch,Clover,Pebble,Marigold,Acorn,Fern,Willow,Poppy,Sorrel,Thistle,Wren,Hazel,Bramble,Lark,Sage,Moss,Tansy,Basil,Ivy,Quill,Dune,Rowan,Maple,Button,Teacup,Lantern'.split(',')
+<!-- EMBEDDED ARCHIVE PAYLOAD (Updated automatically when you click "Download Updated index.html") -->
+<script id="archive-seed" type="application/json">
+{
+  "settings": {
+    "sub": "A living record of characters, rooms, circles & chronicles.",
+    "acc": "#9CAF88",
+    "theme": "auto",
+    "curatorPass": "",
+    "updatedAt": ""
   },
-  classes: [],
-  chars: [],
-  groups: [],
-  rels: [],
-  stories: []
-});
+  "classes": [],
+  "chars": [],
+  "groups": [],
+  "rels": [],
+  "stories": []
+}
+</script>
 
-/* ===== STORAGE & CONSTANTS ===== */
-const K = 'annex_v2';
+<script>
+/* ===== CURATED RANDOM NAME POOLS (Hidden from UI, powers Random Name buttons) ===== */
+const CHAR_NAMES = [
+  'Cedar', 'Juniper', 'Finch', 'Clover', 'Pebble', 'Marigold', 'Acorn', 'Fern',
+  'Willow', 'Poppy', 'Sorrel', 'Thistle', 'Wren', 'Hazel', 'Bramble', 'Lark',
+  'Sage', 'Moss', 'Tansy', 'Basil', 'Ivy', 'Quill', 'Dune', 'Rowan',
+  'Maple', 'Button', 'Teacup', 'Lantern', 'Alder', 'Pip', 'Saffron', 'Kestrel',
+  'Nettle', 'Briar', 'Fennel', 'Robin', 'Cobble', 'Yarrow', 'birch', 'Ochre',
+  'Mallow', 'Flint', 'Laurel', 'Sparrow', 'Damson', 'Cinder', 'Reed', 'Vesper',
+  'Linden', 'Aster', 'Coriander', 'Gorse', 'Hollis', 'Tamarind', 'Bramble', 'Celandine',
+  'Jasper', 'Opal', 'Sable', 'Wisteria', 'Merlin', 'Beryl', 'Linnet', 'Cypress',
+  'Thyme', 'Borage', 'Chervil', 'Rye', 'Anise', 'Orchard', 'Cairn', 'Fable',
+  'Vellum', 'Bram', 'Tansy', 'Clove', 'Mireille', 'Sylvan', 'Corvus', 'Elodie',
+  'Peregrine', 'Aurelia', 'Caspian', 'Soren', 'Isolde', 'Leander', 'Maren', 'Thalia'
+].map(n => n.charAt(0).toUpperCase() + n.slice(1));
+
+const CLASS_NAMES = [
+  'Moss Room', 'Lantern Room', 'Orchard Room', 'Solarium Room', 'Cedar Room',
+  'Bramble Room', 'Fernery Room', 'Clover Room', 'Bellflower Room', 'Thistle Room',
+  'Library Annex Room', 'Courtyard Room', 'Archive Room', 'Juniper Room', 'Willow Room',
+  'Meadow Room', 'Vellum Room', 'hearth Room', 'Terrace Room', 'Sunbeam Room',
+  'Birch Room', 'Rowan Room', 'Marigold Room', 'Kestrel Room', 'Sparrow Room',
+  'Cobble Room', 'Belfry Room', 'Gallery Room', 'Conservatory Room', 'Atrium Room',
+  'Saffron Room', 'Cypress Room', 'Laurel Room', 'Hazel Room', 'Brookside Room',
+  'Pebble Room', 'Wisteria Room', 'Alder Room', 'Linden Room', 'Observatory Room'
+].map(n => n.charAt(0).toUpperCase() + n.slice(1));
+
+const GROUP_NAMES = [
+  'The Lantern Guild', 'Table Seven', 'The Fete Committee', 'The Marginalia Society',
+  'Courtyard Gardeners', 'The Archivist Circle', 'The Belltower Watch', 'The Tea & Ledger Club',
+  'The Corridor Readers', 'The Mural Collective', 'The Lost & Found Bureau', 'The Quill & Ink Society',
+  'The Greenhouse Syndicate', 'The Almanac Board', 'The Evening Choir', 'The Chess & Checkers Union',
+  'The Solarium Club', 'The Pressed Leaf Society', 'The Dispatch Runners', 'The Hearthside Circle',
+  'The Stairwell Council', 'The Sketchbook Brigade', 'The Chronicle Keepers', 'The Foundry Table',
+  'The Sundial Committee', 'The Bramble Dispatch', 'The Quiet Corner', 'The Orchard Assembly'
+];
+
+/* ===== CRISP PIXEL SVG EMBLEMS (No Emojis, No Roman Numerals) ===== */
+const EMBLEM_KEYS = ['sprout', 'blossom', 'pine', 'book', 'star', 'lantern', 'quill', 'moon', 'shield', 'compass', 'crystal', 'leaf'];
+const EMBLEM_LABELS = {
+  sprout: 'Sprout', blossom: 'Blossom', pine: 'Pine', book: 'Tome',
+  star: 'North Star', lantern: 'Lantern', quill: 'Quill', moon: 'Crescent',
+  shield: 'Crest', compass: 'Compass', crystal: 'Prism', leaf: 'Pressed Leaf'
+};
+
+const EMBLEM_SVGS = {
+  sprout: '<rect x="7" y="6" width="2" height="8"/><rect x="4" y="5" width="3" height="2"/><rect x="3" y="4" width="2" height="1"/><rect x="9" y="4" width="3" height="2"/><rect x="11" y="3" width="2" height="1"/><rect x="5" y="13" width="6" height="1"/>',
+  blossom: '<rect x="7" y="2" width="2" height="3"/><rect x="7" y="11" width="2" height="3"/><rect x="2" y="7" width="3" height="2"/><rect x="11" y="7" width="3" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="6" y="6" width="4" height="4" fill="#FCF9F2"/>',
+  pine: '<rect x="7" y="2" width="2" height="2"/><rect x="6" y="4" width="4" height="2"/><rect x="5" y="6" width="6" height="2"/><rect x="4" y="8" width="8" height="2"/><rect x="3" y="10" width="10" height="2"/><rect x="7" y="12" width="2" height="2"/>',
+  book: '<rect x="3" y="3" width="10" height="10"/><rect x="4" y="4" width="3" height="8" fill="#FCF9F2"/><rect x="9" y="4" width="3" height="8" fill="#FCF9F2"/><rect x="7" y="3" width="2" height="10"/>',
+  star: '<rect x="7" y="2" width="2" height="12"/><rect x="2" y="7" width="12" height="2"/><rect x="5" y="5" width="6" height="6"/><rect x="7" y="7" width="2" height="2" fill="#FCF9F2"/>',
+  lantern: '<rect x="6" y="2" width="4" height="1"/><rect x="5" y="4" width="6" height="1"/><rect x="4" y="5" width="8" height="7"/><rect x="6" y="6" width="4" height="5" fill="#FCF9F2"/><rect x="5" y="12" width="6" height="2"/>',
+  quill: '<rect x="10" y="2" width="3" height="3"/><rect x="8" y="4" width="4" height="3"/><rect x="6" y="6" width="4" height="3"/><rect x="5" y="9" width="3" height="2"/><rect x="4" y="11" width="2" height="2"/><rect x="3" y="13" width="1" height="1"/>',
+  moon: '<rect x="6" y="2" width="4" height="2"/><rect x="4" y="4" width="3" height="8"/><rect x="6" y="12" width="4" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="7" y="10" width="2" height="2"/>',
+  shield: '<rect x="3" y="3" width="10" height="6"/><rect x="4" y="9" width="8" height="2"/><rect x="5" y="11" width="6" height="2"/><rect x="7" y="13" width="2" height="1"/><rect x="7" y="5" width="2" height="5" fill="#FCF9F2"/>',
+  compass: '<rect x="6" y="2" width="4" height="1"/><rect x="6" y="13" width="4" height="1"/><rect x="2" y="6" width="1" height="4"/><rect x="13" y="6" width="1" height="4"/><rect x="4" y="4" width="8" height="8"/><rect x="6" y="6" width="4" height="4" fill="#FCF9F2"/><rect x="8" y="5" width="2" height="2"/>',
+  crystal: '<rect x="7" y="2" width="2" height="2"/><rect x="5" y="4" width="6" height="3"/><rect x="4" y="7" width="8" height="3"/><rect x="5" y="10" width="6" height="2"/><rect x="7" y="12" width="2" height="2"/><rect x="6" y="5" width="2" height="4" fill="#FCF9F2"/>',
+  leaf: '<rect x="8" y="3" width="4" height="2"/><rect x="6" y="5" width="6" height="3"/><rect x="5" y="8" width="5" height="3"/><rect x="4" y="11" width="3" height="2"/><rect x="3" y="13" width="2" height="1"/>'
+};
+
+const renderEmblem = (key = 'sprout') => {
+  const k = EMBLEM_SVGS[key] ? key : 'sprout';
+  return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">${EMBLEM_SVGS[k]}</svg>`;
+};
+
+const LOCK_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" shape-rendering="crispEdges" fill="currentColor"><rect x="5" y="2" width="6" height="2"/><rect x="4" y="4" width="2" height="3"/><rect x="10" y="4" width="2" height="3"/><rect x="3" y="7" width="10" height="7"/><rect x="7" y="9" width="2" height="3" fill="var(--card)"/></svg>';
+const UNLOCK_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" shape-rendering="crispEdges" fill="currentColor"><rect x="5" y="2" width="6" height="2"/><rect x="10" y="4" width="2" height="3"/><rect x="3" y="7" width="10" height="7"/><rect x="7" y="9" width="2" height="3" fill="var(--card)"/></svg>';
+
+/* ===== STORAGE, CURATOR STATE & CONSTANTS ===== */
+const K = 'annex_v3';
+const CURATOR_SESSION_KEY = 'annex_curator_unlocked';
 const PAL = ['#9CAF88', '#D9A7A0', '#E5D394', '#B8AED0', '#E2B49A', '#99BCC4', '#C5B398', '#B1CCA2'];
 const PN = ['Sage', 'Rose', 'Butter', 'Lavender', 'Peach', 'Sky', 'Sand', 'Mint'];
-/* Minimal geometric / archival symbols (no emojis) */
-const SYMBOLS = ['AUTO', 'I', 'II', 'III', 'IV', 'V', '✦', '◈', '❖', '❧', '✧', '❂'];
 const CATS = ['Social Circle', 'Friendship Group', 'Project Team', 'Event Committee', 'Organisation', 'Collaboration'];
 const SCATS = ['Historical Event', 'Competition', 'Collaboration', 'Major Development', 'Achievement', 'General Incident'];
 const NAV = [
@@ -783,22 +921,46 @@ const NAV = [
   ['groups', 'Groups & Affiliations'],
   ['chron', 'Chronicles'],
   ['timeline', 'Timeline'],
-  ['config', 'Archive Settings']
+  ['about', 'Colophon']
 ];
 const KEY = { char: 'chars', class: 'classes', group: 'groups', story: 'stories' };
 
-const FLOWER = '<svg viewBox="0 0 7 7" width="40" shape-rendering="crispEdges" aria-hidden="true"><g fill="#D9A7A0"><rect x="3" y="0" width="1" height="3"/><rect x="2" y="1" width="3" height="1"/></g><rect x="3" y="1" width="1" height="1" fill="#E5D394"/><g fill="#9CAF88"><rect x="3" y="3" width="1" height="4"/><rect x="1" y="5" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/></g></svg>';
+const FLOWER = '<svg viewBox="0 0 7 7" width="38" shape-rendering="crispEdges" aria-hidden="true"><g fill="#D9A7A0"><rect x="3" y="0" width="1" height="3"/><rect x="2" y="1" width="3" height="1"/></g><rect x="3" y="1" width="1" height="1" fill="#E5D394"/><g fill="#9CAF88"><rect x="3" y="3" width="1" height="4"/><rect x="1" y="5" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/></g></svg>';
+
+/* Load embedded seed first, then merge local curator edits if present */
+const getEmbeddedSeed = () => {
+  try {
+    const el = document.getElementById('archive-seed');
+    if (el && el.textContent.trim()) return JSON.parse(el.textContent);
+  } catch (e) {}
+  return {
+    settings: { sub: 'A living record of characters, rooms, circles & chronicles.', acc: '#9CAF88', theme: 'auto', curatorPass: '', updatedAt: '' },
+    classes: [], chars: [], groups: [], rels: [], stories: []
+  };
+};
 
 let db;
+const embedded = getEmbeddedSeed();
 try {
-  db = JSON.parse(localStorage.getItem(K));
+  const localRaw = localStorage.getItem(K);
+  if (localRaw) {
+    const parsed = JSON.parse(localRaw);
+    if (parsed && Array.isArray(parsed.chars)) db = parsed;
+  }
 } catch (e) {}
-if (!db || !Array.isArray(db.chars)) {
-  db = SEED();
-  try { localStorage.setItem(K, JSON.stringify(db)); } catch (e) {}
+
+if (!db) {
+  db = embedded;
+}
+
+/* Curator Mode state: unlocked via #admin in URL or footer toggle */
+let isCurator = sessionStorage.getItem(CURATOR_SESSION_KEY) === '1' || location.hash.toLowerCase().includes('admin');
+if (isCurator) {
+  sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
 }
 
 const save = () => {
+  db.settings.updatedAt = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   try {
     localStorage.setItem(K, JSON.stringify(db));
     const badge = $('#save-badge');
@@ -812,7 +974,7 @@ const save = () => {
       save.t = setTimeout(() => badge.classList.remove('flash'), 700);
     }
   } catch (e) {
-    toast('Storage warning: could not write to browser storage.');
+    toast('Browser storage limit reached. Download a backup file.');
   }
 };
 
@@ -829,29 +991,20 @@ const toast = m => {
   t.textContent = m;
   t.hidden = false;
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => { t.hidden = true; }, 2600);
+  toast.t = setTimeout(() => { t.hidden = true; }, 2800);
 };
 
 const empty = m => `<p class="empty">${m}</p>`;
 const grid = (a, f, m) => a.length ? `<div class="grid">${a.map(f).join('')}</div>` : empty(m);
-const ul = s => lines(s).length ? `<ul>${lines(s).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : empty('Nothing documented yet. Use Edit to add entries.');
-const nf = () => empty('Entry not found. It may have been removed.') + '<div class="row"><a class="btn" href="#home">Return home</a></div>';
+const ul = s => lines(s).length ? `<ul>${lines(s).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : empty('Nothing documented yet.');
+const nf = () => empty('Record not found in the archive.') + '<div class="row"><a class="btn" href="#home">Return home</a></div>';
 
-/* Monogram generator: uses custom symbol if picked, otherwise clean initials */
-const emblemText = (item, fallback = 'AR') => {
-  if (item.icon && item.icon !== 'AUTO') return esc(item.icon);
-  const words = String(item.name || '').trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return fallback;
-  if (words.length === 1) return esc(words[0].slice(0, 2).toUpperCase());
-  return esc((words[0][0] + words[1][0]).toUpperCase());
-};
-
-const av = c => `<span class="av" style="background:${c.color || PAL[0]}">${emblemText(c, 'CH')}</span>`;
+const av = (item, fallbackKey = 'sprout') => `<span class="av" style="background:${item.color || PAL[0]}">${renderEmblem(item.icon || fallbackKey)}</span>`;
 const link = (t, x) => x ? `<a class="chip" style="--c:${x.color || '#EDE6D8'}" href="#${t}-${x.id}">${esc(x.name || x.title)}</a>` : '';
-const chips = (t, ids) => ids.length ? `<div class="row">${ids.map(i => link(t, get(KEY[t], i))).join('')}</div>` : '<p class="m">None linked yet.</p>';
+const chips = (t, ids) => ids.length ? `<div class="row">${ids.map(i => link(t, get(KEY[t], i))).join('')}</div>` : '<p class="m">None linked.</p>';
 const opt = (a, v, all) => `<option value="">${all}</option>` + a.map(x => `<option value="${x.id}"${x.id === v ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
 
-/* Tag rendering & aggregation */
+/* Tag aggregation & rendering */
 const allArchiveTags = () => {
   const set = new Set();
   db.chars.forEach(c => (c.tags || []).forEach(t => set.add(t)));
@@ -860,10 +1013,10 @@ const allArchiveTags = () => {
 };
 
 const tagsHtml = (a, target = 'chars') => (a || []).length
-  ? `<div class="row" style="margin:6px 0 0">${a.map(t => `<button type="button" class="tag" data-act="filter-tag" data-target="${target}" data-tag="${esc(t)}" title="Filter by #${esc(t)}"><span class="tag-prefix">#</span>${esc(t)}</button>`).join('')}</div>`
+  ? `<div class="row" style="margin:8px 0 0">${a.map(t => `<button type="button" class="tag" data-act="filter-tag" data-target="${target}" data-tag="${esc(t)}" title="Filter by #${esc(t)}"><span class="tag-prefix">#</span>${esc(t)}</button>`).join('')}</div>`
   : '';
 
-/* Auto-link character, class, and group names inside story prose */
+/* Auto-link mentions of characters, classes, and groups inside story prose */
 const autolink = t => {
   const n = [
     ...db.chars.map(x => ['char', x]),
@@ -884,46 +1037,46 @@ const cCard = c => {
   const k = get('classes', c.classId);
   return `<a class="card" href="#char-${c.id}" style="--c:${c.color}">
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
-      ${av(c)}
+      ${av(c, 'sprout')}
       <div style="min-width:0">
         <h3 style="margin:0">${esc(c.name)}</h3>
-        <span class="m">${k ? esc(k.name) : 'Unassigned class'}</span>
+        <span class="m">${k ? esc(k.name) : 'Unassigned room'}</span>
       </div>
     </div>
-    <p>${esc(c.bio || 'No overview written yet.').slice(0, 115)}</p>
+    <p>${esc(c.bio || 'No biography recorded.').slice(0, 115)}</p>
     ${(c.tags || []).length ? `<div style="margin-top:6px">${c.tags.map(t => `<span class="tag"><span class="tag-prefix">#</span>${esc(t)}</span>`).join('')}</div>` : ''}
   </a>`;
 };
 
 const stackOf = ids => ids.length
-  ? `<div class="stack">${ids.slice(0, 6).map(i => get('chars', i)).filter(Boolean).map(av).join('')}</div>`
+  ? `<div class="stack">${ids.slice(0, 6).map(i => get('chars', i)).filter(Boolean).map(c => av(c, 'sprout')).join('')}</div>`
   : '';
 
 const kCard = k => {
   const m = db.chars.filter(c => c.classId === k.id);
   return `<a class="card" href="#class-${k.id}" style="--c:${k.color}">
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
-      <span class="av" style="background:${k.color}">${emblemText(k, 'CL')}</span>
+      ${av(k, 'book')}
       <div>
         <h3 style="margin:0">${esc(k.name)}</h3>
-        <span class="m">${m.length} character${m.length === 1 ? '' : 's'}</span>
+        <span class="m">${m.length} member${m.length === 1 ? '' : 's'}</span>
       </div>
     </div>
-    <p>${esc(k.desc || 'No description provided.')}</p>
+    <p>${esc(k.desc || 'No description recorded.')}</p>
     ${stackOf(m.map(c => c.id))}
   </a>`;
 };
 
 const gCard = g => `<a class="card" href="#group-${g.id}" style="--c:${g.color}">
   <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
-    <span class="av" style="background:${g.color}">${emblemText(g, 'GR')}</span>
+    ${av(g, 'lantern')}
     <div>
       <h3 style="margin:0">${esc(g.name)}</h3>
       <span class="tag">${esc(g.cat)}</span>
     </div>
   </div>
   <p class="m">${g.members.length} member${g.members.length === 1 ? '' : 's'}</p>
-  <p>${esc(g.desc || 'No description provided.')}</p>
+  <p>${esc(g.desc || 'No description recorded.')}</p>
   ${stackOf(g.members)}
 </a>`;
 
@@ -948,30 +1101,33 @@ const home = () => {
   return `<section class="hero">
     <div>${FLOWER}</div>
     <div>
-      <h1>ANNEX ARCHIVE</h1>
+      <h1 style="font-size:1.05rem;margin-bottom:0.35em">Welcome to the Archive</h1>
       <p style="margin:0;color:var(--mute)">${esc(db.settings.sub)}</p>
     </div>
   </section>
 
   <div class="stats">
-    ${[['chars', 'Characters'], ['classes', 'Classes'], ['groups', 'Groups'], ['stories', 'Stories']].map(([k, l]) => `<div class="stat"><b>${db[k].length}</b>${l}</div>`).join('')}
+    <a class="stat" href="#chars"><b>${db.chars.length}</b>Characters</a>
+    <a class="stat" href="#classes"><b>${db.classes.length}</b>Classes</a>
+    <a class="stat" href="#groups"><b>${db.groups.length}</b>Groups</a>
+    <a class="stat" href="#chron"><b>${db.stories.length}</b>Chronicles</a>
   </div>
 
-  <div class="row">
+  ${isCurator ? `<div class="row">
     <button class="btn pri" data-act="add-char">+ Add Character</button>
     <button class="btn" data-act="add-class">+ Create Class</button>
     <button class="btn" data-act="add-group">+ Create Group</button>
     <button class="btn" data-act="add-story">+ Add Story</button>
-  </div>
+  </div>` : ''}
 
-  <h2>Recently Added</h2>
-  ${recent.length ? `<div class="row">${recent.join('')}</div>` : empty('Your archive is a blank slate. Begin by adding your first character, class, or story above.')}
+  <h2>Recently Catalogued</h2>
+  ${recent.length ? `<div class="row">${recent.join('')}</div>` : empty(isCurator ? 'The archive is empty. Use the buttons above to begin cataloguing.' : 'No entries have been published to this archive yet.')}
 
   <h2>Featured Characters</h2>
-  ${grid(db.chars.slice(0, 4), cCard, 'No characters recorded yet.')}
+  ${grid(db.chars.slice(0, 4), cCard, 'No characters catalogued yet.')}
 
   <h2>Class Directory</h2>
-  ${grid(db.classes.slice(0, 3), kCard, 'No classes created yet.')}
+  ${grid(db.classes.slice(0, 3), kCard, 'No classes catalogued yet.')}
 
   <h2>Recent Chronicles</h2>
   ${grid(db.stories.slice(-3).reverse(), sCard, 'No stories chronicled yet.')}`;
@@ -992,14 +1148,14 @@ const charList = () => {
 
   return a.length
     ? `<div class="${F.view === 'grid' ? 'grid' : 'list'}">${a.map(cCard).join('')}</div>`
-    : empty(db.chars.length ? 'No characters match the active filters.' : 'No characters yet. Click "+ Add Character" to create your first entry.');
+    : empty(db.chars.length ? 'No characters match the selected filters.' : 'No characters catalogued yet.');
 };
 
 const chars = () => {
   const cTags = [...new Set(db.chars.flatMap(c => c.tags || []))].sort();
   return `<div class="bar">
     <h1>Characters</h1>
-    <button class="btn pri" data-act="add-char">+ Add Character</button>
+    ${isCurator ? `<button class="btn pri" data-act="add-char">+ Add Character</button>` : ''}
   </div>
   <div class="filters">
     <input class="flt" data-f="q" placeholder="Filter by name, bio, or tag..." value="${esc(F.q)}" aria-label="Filter characters">
@@ -1029,16 +1185,16 @@ const char = i => {
 
   return `<div class="prof" style="--c:${c.color}">
     <div class="head">
-      ${av(c)}
+      ${av(c, 'sprout')}
       <div>
-        <span class="m">Record CH-${c.id.slice(1, 6).toUpperCase()} · ${PN[PAL.indexOf(c.color)] || 'Custom'}</span>
+        <span class="m">Record CH-${c.id.slice(1, 6).toUpperCase()} · ${PN[PAL.indexOf(c.color)] || 'Archival'}</span>
         <h1>${esc(c.name)}</h1>
         <p style="margin:0">${esc(c.bio)}</p>
       </div>
     </div>
     <div class="row" style="margin-top:16px">
-      <button class="btn" data-act="edit-char" data-id="${c.id}">Edit Profile</button>
-      <button class="btn warn" data-act="del-char" data-id="${c.id}">Delete</button>
+      ${isCurator ? `<button class="btn" data-act="edit-char" data-id="${c.id}">Edit Profile</button>
+      <button class="btn warn" data-act="del-char" data-id="${c.id}">Delete</button>` : ''}
       <a class="btn" href="#chars">All Characters</a>
     </div>
     <hr>
@@ -1046,9 +1202,9 @@ const char = i => {
     <div class="row">${k ? link('class', k) : '<span class="m">No class assigned.</span>'}</div>
 
     <h2>Affiliations</h2>
-    ${gs.length ? `<div class="row">${gs.map(g => link('group', g)).join('')}</div>` : '<p class="m">No group affiliations yet.</p>'}
+    ${gs.length ? `<div class="row">${gs.map(g => link('group', g)).join('')}</div>` : '<p class="m">No group affiliations recorded.</p>'}
 
-    <h2>Overview & Tags</h2>
+    <h2>Overview &amp; Tags</h2>
     <p>${esc(c.bio || 'No overview written.')}</p>
     ${c.interests ? `<p class="m">Distinguishing traits: ${esc(c.interests)}</p>` : ''}
     ${tagsHtml(c.tags, 'chars')}
@@ -1064,15 +1220,15 @@ const char = i => {
 
     <h2>Connections</h2>
     <p class="m">Characters sharing a group affiliation with ${esc(c.name)}.</p>
-    <div class="row">${peers.map(p => link('char', get('chars', p))).join('') || '<span class="m">No shared group connections yet.</span>'}</div>
+    <div class="row">${peers.map(p => link('char', get('chars', p))).join('') || '<span class="m">No shared group connections recorded.</span>'}</div>
   </div>`;
 };
 
 const classes = () => `<div class="bar">
   <h1>Classes</h1>
-  <button class="btn pri" data-act="add-class">+ Create Class</button>
+  ${isCurator ? `<button class="btn pri" data-act="add-class">+ Create Class</button>` : ''}
 </div>
-${grid(db.classes, kCard, 'No classes yet. Create your first class to organise characters.')}`;
+${grid(db.classes, kCard, 'No classes catalogued yet.')}`;
 
 const klass = i => {
   const k = get('classes', i);
@@ -1083,23 +1239,23 @@ const klass = i => {
 
   return `<div class="prof" style="--c:${k.color}">
     <div class="head">
-      <span class="av" style="background:${k.color}">${emblemText(k, 'CL')}</span>
+      ${av(k, 'book')}
       <div>
-        <span class="m">${m.length} character${m.length === 1 ? '' : 's'}</span>
+        <span class="m">${m.length} member${m.length === 1 ? '' : 's'}</span>
         <h1>${esc(k.name)}</h1>
         <p style="margin:0">${esc(k.desc)}</p>
       </div>
     </div>
     <div class="row" style="margin-top:16px">
-      <button class="btn pri" data-act="add-char-class" data-id="${i}">+ Add Character to Class</button>
+      ${isCurator ? `<button class="btn pri" data-act="add-char-class" data-id="${i}">+ Add Character to Room</button>
       <button class="btn" data-act="edit-class" data-id="${i}">Edit Class</button>
-      <button class="btn warn" data-act="del-class" data-id="${i}">Delete</button>
+      <button class="btn warn" data-act="del-class" data-id="${i}">Delete</button>` : ''}
       <a class="btn" href="#classes">All Classes</a>
     </div>
     <h2>Roster</h2>
     ${grid(m, cCard, 'No characters assigned to this class yet.')}
     <h2>Associated Groups</h2>
-    <div class="row">${gs.map(g => link('group', g)).join('') || '<span class="m">No groups associated yet.</span>'}</div>
+    <div class="row">${gs.map(g => link('group', g)).join('') || '<span class="m">No groups associated.</span>'}</div>
     <h2>Stories</h2>
     ${grid(ss, sCard, 'No stories linked yet.')}
   </div>`;
@@ -1110,12 +1266,12 @@ const G = { net: false };
 const relList = gid => {
   const a = db.rels.filter(r => !gid || r.a === gid || r.b === gid);
   return a.length
-    ? `<ul class="rl">${a.map(r => `<li>${link('group', get('groups', r.a))} &harr; ${link('group', get('groups', r.b))} <span class="m">(${esc(r.type)})</span> <button class="x" data-act="del-rel" data-id="${db.rels.indexOf(r)}" aria-label="Remove relationship">Remove</button></li>`).join('')}</ul>`
+    ? `<ul class="rl">${a.map(r => `<li>${link('group', get('groups', r.a))} &harr; ${link('group', get('groups', r.b))} <span class="m">(${esc(r.type)})</span> ${isCurator ? `<button class="x" data-act="del-rel" data-id="${db.rels.indexOf(r)}" aria-label="Remove relationship">Remove</button>` : ''}</li>`).join('')}</ul>`
     : empty('No inter-group relationships documented yet.');
 };
 
 const net = () => {
-  if (!db.groups.length) return empty('Create at least one group to view the relationship network.');
+  if (!db.groups.length) return empty('No groups available to map.');
   const n = db.groups.length;
   const pos = db.groups.map((g, i) => [210 + 125 * Math.cos(i * 6.283 / n), 175 + 125 * Math.sin(i * 6.283 / n)]);
   const P = id => pos[db.groups.findIndex(g => g.id === id)];
@@ -1126,9 +1282,9 @@ const net = () => {
       return a && b ? `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--border-strong)" stroke-width="1.8" stroke-dasharray="5 4"><title>${esc(r.type)}</title></line>` : '';
     }).join('')}
     ${db.groups.map((g, i) => `<a href="#group-${g.id}">
-      <circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="22" fill="${g.color}" stroke="var(--ink)" stroke-width="1.5"/>
-      <text x="${pos[i][0]}" y="${pos[i][1] + 4}" text-anchor="middle" font-family="var(--font-retro)" font-size="10" fill="var(--dk)">${emblemText(g, 'GR')}</text>
-      <text x="${pos[i][0]}" y="${pos[i][1] + 38}" text-anchor="middle" font-family="var(--font-serif)" font-size="11.5" fill="var(--ink)">${esc(g.name.slice(0, 22))}</text>
+      <circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="20" fill="${g.color}" stroke="var(--ink)" stroke-width="1.5"/>
+      <g transform="translate(${pos[i][0] - 8}, ${pos[i][1] - 8})" color="var(--dk)">${EMBLEM_SVGS[g.icon] || EMBLEM_SVGS.lantern}</g>
+      <text x="${pos[i][0]}" y="${pos[i][1] + 36}" text-anchor="middle" font-family="var(--font-serif)" font-size="11.5" fill="var(--ink)">${esc(g.name.slice(0, 22))}</text>
     </a>`).join('')}
   </svg>`;
 };
@@ -1137,11 +1293,11 @@ const groups = () => `<div class="bar">
   <h1>Groups &amp; Affiliations</h1>
   <div class="row">
     <button class="btn" data-act="net">${G.net ? 'Hide Network' : 'Network View'}</button>
-    <button class="btn pri" data-act="add-group">+ Create Group</button>
+    ${isCurator ? `<button class="btn pri" data-act="add-group">+ Create Group</button>` : ''}
   </div>
 </div>
 ${G.net ? `<div style="margin-bottom:16px">${net()}</div>` : ''}
-${grid(db.groups, gCard, 'No groups or circles created yet.')}
+${grid(db.groups, gCard, 'No groups or circles catalogued yet.')}
 <h2>Documented Relationships</h2>
 ${relList()}`;
 
@@ -1153,7 +1309,7 @@ const group = i => {
 
   return `<div class="prof" style="--c:${g.color}">
     <div class="head">
-      <span class="av" style="background:${g.color}">${emblemText(g, 'GR')}</span>
+      ${av(g, 'lantern')}
       <div>
         <span class="tag">${esc(g.cat)}</span>
         <h1 style="margin-top:6px">${esc(g.name)}</h1>
@@ -1161,19 +1317,19 @@ const group = i => {
       </div>
     </div>
     <div class="row" style="margin-top:16px">
-      <button class="btn" data-act="edit-group" data-id="${i}">Edit Group</button>
-      <button class="btn warn" data-act="del-group" data-id="${i}">Delete</button>
+      ${isCurator ? `<button class="btn" data-act="edit-group" data-id="${i}">Edit Group</button>
+      <button class="btn warn" data-act="del-group" data-id="${i}">Delete</button>` : ''}
       <a class="btn" href="#groups">All Groups</a>
     </div>
     <h2>Members (${g.members.length})</h2>
-    ${grid(g.members.map(m => get('chars', m)).filter(Boolean), cCard, 'No members added yet.')}
+    ${grid(g.members.map(m => get('chars', m)).filter(Boolean), cCard, 'No members recorded yet.')}
     <h2>Events &amp; Contributions</h2>
     ${ul(g.events)}
     <h2>Stories</h2>
     ${grid(ss, sCard, 'No stories linked yet.')}
     <h2>Related Groups</h2>
     ${relList(i)}
-    ${others.length ? `<div class="inl" style="margin-top:12px">
+    ${isCurator && others.length ? `<div class="inl" style="margin-top:12px">
       <select id="rg" aria-label="Group">${opt(others, '', 'Choose a group to link...')}</select>
       <input id="rt" list="rl" placeholder="Relationship type (e.g. Collaboration)">
       <datalist id="rl">
@@ -1195,10 +1351,10 @@ const chron = () => {
 
   return `<div class="bar">
     <h1>The Chronicles</h1>
-    <button class="btn pri" data-act="add-story">+ Add Story</button>
+    ${isCurator ? `<button class="btn pri" data-act="add-story">+ Add Story</button>` : ''}
   </div>
   ${sTags.length ? `<div class="tag-bar"><span class="m" style="margin-right:6px">Filter by tag:</span><button type="button" class="tag${!S.tag ? ' active' : ''}" data-act="set-story-tag" data-tag="">All</button>${sTags.map(t => `<button type="button" class="tag${S.tag === t ? ' active' : ''}" data-act="set-story-tag" data-tag="${esc(t)}"><span class="tag-prefix">#</span>${esc(t)}</button>`).join('')}</div>` : ''}
-  ${grid(filtered, sCard, db.stories.length ? 'No stories match that tag.' : 'No stories recorded yet. Add your first chronicle.')}`;
+  ${grid(filtered, sCard, db.stories.length ? 'No stories match that tag.' : 'No stories chronicled yet.')}`;
 };
 
 const story = i => {
@@ -1214,8 +1370,8 @@ const story = i => {
     <p style="white-space:pre-line">${autolink(s.desc)}</p>
     ${tagsHtml(s.tags, 'chron')}
     <div class="row" style="margin-top:16px">
-      <button class="btn" data-act="edit-story" data-id="${i}">Edit Story</button>
-      <button class="btn warn" data-act="del-story" data-id="${i}">Delete</button>
+      ${isCurator ? `<button class="btn" data-act="edit-story" data-id="${i}">Edit Story</button>
+      <button class="btn warn" data-act="del-story" data-id="${i}">Delete</button>` : ''}
       <a class="btn" href="#chron">All Chronicles</a>
     </div>
     <hr>
@@ -1267,35 +1423,82 @@ const timeline = () => {
   </div>`).join('') : empty(db.stories.length ? 'No stories match this filter.' : 'No stories on the timeline yet.')}`;
 };
 
-const config = () => `<h1>Archive Settings</h1>
-<div class="card" style="margin-bottom:18px">
-  <p style="margin:0"><strong>Automatic Local Storage:</strong> Every edit is saved automatically inside this browser. Use <strong>Download Backup (.json)</strong> regularly to keep a portable file copy on your device.</p>
-</div>
+/* ===== COLOPHON (Public Archive Info + Curator Publishing Suite) ===== */
+const about = () => {
+  const totalRecords = db.chars.length + db.classes.length + db.groups.length + db.stories.length;
+  const allTags = allArchiveTags();
 
-<div class="f"><span>Archive Subtitle</span><input id="s-sub" value="${esc(db.settings.sub)}"></div>
-<div class="f"><span>Accent Colour</span><input id="s-acc" type="color" value="${db.settings.acc}" style="width:80px;height:38px;padding:3px"></div>
-<div class="f"><span>Pseudonym Pool (comma separated, used by the Random Name generator)</span><textarea id="s-names">${esc(db.settings.names.join(', '))}</textarea></div>
-<div class="row"><button class="btn pri" data-act="save-set">Save Settings</button></div>
+  return `<h1>Colophon &amp; Archive Notes</h1>
+  <div class="prof" style="margin-top:14px">
+    <h2 style="margin-top:0;border:0;padding:0">About Annex Archive</h2>
+    <p>${esc(db.settings.sub)}</p>
+    <p class="m">Annex Archive is a self-contained digital compendium preserving character biographies, room rosters, group affiliations, and chronological histories. All entries are interconnected through cross-referenced tags and automatic prose linking.</p>
 
-<hr>
-<h2>Backup, Export &amp; Import</h2>
-<p class="m">Download a full JSON backup file to your computer, or paste JSON below to restore an archive.</p>
-<div class="row">
-  <button class="btn pri" data-act="download-backup">Download Backup (.json)</button>
-  <button class="btn" data-act="export">Show JSON in Box</button>
-  <button class="btn" data-act="import">Import from Box</button>
-  <button class="btn warn" data-act="reset">Clear Entire Archive</button>
-</div>
-<textarea id="io" style="min-height:140px;margin-top:10px" placeholder="Paste archive JSON here to import, or click 'Show JSON in Box'..." aria-label="Archive JSON"></textarea>
-<div class="f">
-  <span>Or load a backup file from your device:</span>
-  <input type="file" id="fi" accept=".json" aria-label="Choose JSON file">
-</div>`;
+    <div class="meta-grid">
+      <div class="meta-item">
+        <small>Edition &amp; Format</small>
+        <strong>Standalone Archival Folio v3.0</strong>
+      </div>
+      <div class="meta-item">
+        <small>Last Updated</small>
+        <strong>${esc(db.settings.updatedAt || 'Initial Edition')}</strong>
+      </div>
+      <div class="meta-item">
+        <small>Catalogued Entries</small>
+        <strong>${totalRecords} Record${totalRecords === 1 ? '' : 's'} &middot; ${allTags.length} Tag${allTags.length === 1 ? '' : 's'}</strong>
+      </div>
+      <div class="meta-item">
+        <small>Access Status</small>
+        <strong>${isCurator ? 'Curator Mode (Editable)' : 'Public Reader View (Read-Only)'}</strong>
+      </div>
+    </div>
+
+    <h2>Archive Guidelines &amp; Privacy</h2>
+    <ul>
+      <li><strong>Fictional Records Only:</strong> Characters, rooms, and events documented here are creative works. Real personal data, addresses, or private contact details are excluded.</li>
+      <li><strong>Navigation Tips:</strong> Use the top search bar to jump to any entry or tag instantly, or click highlighted names inside story accounts to visit linked profiles.</li>
+    </ul>
+  </div>
+
+  ${isCurator ? `
+  <div class="prof" style="margin-top:22px;--c:var(--acc)">
+    <h2 style="margin-top:0">Curator Publishing &amp; Appearance</h2>
+    <p class="m">You are currently in <strong>Curator Mode</strong>. Changes auto-save to this browser. When you are ready to publish your updates to GitHub Pages for visitors to see, download the bundled <code>index.html</code> below and upload it to your repository.</p>
+
+    <div class="f"><span>Archive Tagline</span><input id="s-sub" value="${esc(db.settings.sub)}"></div>
+    <div class="row">
+      <div class="f" style="margin:0"><span>Accent Colour</span><input id="s-acc" type="color" value="${db.settings.acc}" style="width:76px;height:38px;padding:3px"></div>
+      <div class="f" style="margin:0;flex:1;min-width:200px"><span>Optional Curator Passcode (leave blank for 1-click unlock)</span><input id="s-pass" type="password" placeholder="Optional passcode..." value="${esc(db.settings.curatorPass || '')}"></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn pri" data-act="save-set">Save Archive Settings</button>
+    </div>
+
+    <hr>
+    <h3>Publish to GitHub Pages</h3>
+    <p class="m">Generates a complete, self-contained <code>index.html</code> with all your current characters, rooms, groups, and stories baked inside—locked in read-only mode for visitors.</p>
+    <div class="row">
+      <button class="btn pri" data-act="publish-html">Download Updated index.html</button>
+      <button class="btn" data-act="download-backup">Download JSON Backup</button>
+    </div>
+
+    <hr>
+    <h3>Import / Restore Data</h3>
+    <textarea id="io" style="min-height:110px" placeholder="Paste backup JSON here to restore..." aria-label="Archive JSON"></textarea>
+    <div class="row">
+      <input type="file" id="fi" accept=".json" aria-label="Choose JSON file" style="max-width:280px">
+      <button class="btn" data-act="export">Show JSON</button>
+      <button class="btn" data-act="import">Import JSON</button>
+      <button class="btn warn" data-act="reset">Wipe All Data</button>
+    </div>
+  </div>` : ''}`;
+};
 
 /* ===== FORMS & INTERACTIVE TAG PILL EDITOR ===== */
 const fld = (l, h) => `<div class="f"><span>${l}</span>${h}</div>`;
 const checks = (n, a, sel, lab = x => x.name) => `<div class="chk">${a.map(x => `<label><input type="checkbox" name="${n}" value="${x.id}"${(sel || []).includes(x.id) ? ' checked' : ''}> ${esc(lab(x))}</label>`).join('') || '<span class="m">None created yet</span>'}</div>`;
-const sw = (v, n, list, name) => `<div class="sws">${list.map((p, i) => `<label title="${name ? name[i] : (p === 'AUTO' ? 'Automatic Initials' : p)}"><input type="radio" name="${n}" value="${p}"${p === (v || list[0]) ? ' checked' : ''}>${n === 'color' ? `<i style="background:${p}"></i>` : `<i>${p === 'AUTO' ? 'Ab' : p}</i>`}</label>`).join('')}</div>`;
+const swColor = v => `<div class="sws">${PAL.map((p, i) => `<label title="${PN[i]}"><input type="radio" name="color" value="${p}"${p === (v || PAL[0]) ? ' checked' : ''}><i style="background:${p}"></i></label>`).join('')}</div>`;
+const swEmblem = (v, def) => `<div class="sws">${EMBLEM_KEYS.map(k => `<label title="${EMBLEM_LABELS[k]}"><input type="radio" name="icon" value="${k}"${k === (v || def) ? ' checked' : ''}><i>${renderEmblem(k)}</i></label>`).join('')}</div>`;
 const area = (n, v) => `<textarea name="${n}">${esc(v)}</textarea>`;
 
 function tagField(initialTags = []) {
@@ -1372,6 +1575,7 @@ function initTagEditor() {
 const closeM = () => { $('#ov').hidden = true; };
 
 function form(title, body, onSave) {
+  if (!isCurator) return;
   $('#md').innerHTML = `<form id="fm">
     <h2>${title}</h2>
     ${body}
@@ -1388,9 +1592,7 @@ function form(title, body, onSave) {
   $('#fm').onsubmit = e => {
     e.preventDefault();
     const pending = $('#tag-in');
-    if (pending && pending.value.trim()) {
-      pending.dispatchEvent(new Event('blur'));
-    }
+    if (pending && pending.value.trim()) pending.dispatchEvent(new Event('blur'));
     const r = onSave(new FormData(e.target));
     if (r) {
       $('#err').textContent = r;
@@ -1425,16 +1627,27 @@ function ask(msg, fn) {
 const dup = (t, id, n) => db[t].some(x => x.id !== id && (x.name || '').toLowerCase() === n.toLowerCase());
 const blank = t => ({ id: uid('s'), title: t, summary: '', desc: '', date: '', cat: 'General Incident', chars: [], classes: [], groups: [], tags: [] });
 
+function pickUniqueFromPool(pool, existingNames) {
+  const used = existingNames.map(n => n.toLowerCase());
+  const cur = ($('#fm [name=name]')?.value || '').toLowerCase();
+  const free = pool.filter(n => !used.includes(n.toLowerCase()) && n.toLowerCase() !== cur);
+  if (free.length) return free[Math.floor(Math.random() * free.length)];
+  const base = pool[Math.floor(Math.random() * pool.length)];
+  let i = 2;
+  while (used.includes((base + ' ' + i).toLowerCase())) i++;
+  return base + ' ' + i;
+}
+
 function charForm(c = {}) {
   form(c.id ? 'Edit Character' : 'Add Character',
-    fld('Character Name', `<div class="inl"><input name="name" maxlength="40" required value="${esc(c.name)}"><button type="button" class="btn" data-act="rand">Random Name</button></div>`) +
-    fld('Card & Emblem Colour', sw(c.color, 'color', PAL, PN)) +
-    fld('Emblem Mark (Ab = Automatic Initials)', sw(c.icon || 'AUTO', 'icon', SYMBOLS)) +
+    fld('Character Name', `<div class="inl"><input name="name" maxlength="40" required value="${esc(c.name)}"><button type="button" class="btn" data-act="rand-char">Random Name</button></div>`) +
+    fld('Card &amp; Emblem Colour', swColor(c.color)) +
+    fld('Emblem', swEmblem(c.icon, 'sprout')) +
     fld('Class', `<select name="classId" id="cls">
       ${db.classes.map(k => `<option value="${k.id}"${k.id === c.classId ? ' selected' : ''}>${esc(k.name)}</option>`).join('')}
       <option value=""${!c.classId ? ' selected' : ''}>No class</option>
-      <option value="__new">+ Create a new class...</option>
-    </select><input name="newClass" id="nc" placeholder="New class name" hidden style="margin-top:6px">`) +
+      <option value="__new">+ Create a new room...</option>
+    </select><input name="newClass" id="nc" placeholder="New room name (e.g. Solarium Room)" hidden style="margin-top:6px">`) +
     fld('Overview / Biography', area('bio', c.bio)) +
     fld('Notable Achievements (one per line)', area('ach', c.ach)) +
     fld('Significant Contributions (one per line)', area('contrib', c.contrib)) +
@@ -1451,9 +1664,9 @@ function charForm(c = {}) {
       let kid = fd.get('classId');
       if (kid === '__new') {
         const n = (fd.get('newClass') || '').trim();
-        if (!n) return 'Enter a name for the new class.';
-        if (dup('classes', '', n)) return 'That class already exists. Select it from the dropdown.';
-        const k = { id: uid('k'), name: n, desc: '', color: fd.get('color'), icon: 'AUTO' };
+        if (!n) return 'Enter a name for the new room.';
+        if (dup('classes', '', n)) return 'That class already exists. Select it from the list.';
+        const k = { id: uid('k'), name: n, desc: '', color: fd.get('color'), icon: 'book' };
         db.classes.push(k);
         kid = k.id;
       }
@@ -1494,10 +1707,10 @@ function charForm(c = {}) {
 
 function classForm(k = {}) {
   form(k.id ? 'Edit Class' : 'Create Class',
-    fld('Class Name', `<input name="name" required value="${esc(k.name)}">`) +
+    fld('Class Name', `<div class="inl"><input name="name" required placeholder="e.g. Solarium Room" value="${esc(k.name)}"><button type="button" class="btn" data-act="rand-class">Random Room</button></div>`) +
     fld('Description', area('desc', k.desc)) +
-    fld('Colour', sw(k.color, 'color', PAL, PN)) +
-    fld('Emblem Mark (Ab = Automatic Initials)', sw(k.icon || 'AUTO', 'icon', SYMBOLS)),
+    fld('Colour', swColor(k.color)) +
+    fld('Emblem', swEmblem(k.icon, 'book')),
     fd => {
       const name = fd.get('name').trim();
       if (!name) return 'Please name the class.';
@@ -1518,11 +1731,11 @@ function groupForm(g = {}) {
   const rel = g.id ? db.rels.filter(r => r.a === g.id || r.b === g.id).map(r => r.a === g.id ? r.b : r.a) : [];
 
   form(g.id ? 'Edit Group' : 'Create Group',
-    fld('Group Name', `<input name="name" required value="${esc(g.name)}">`) +
+    fld('Group Name', `<div class="inl"><input name="name" required value="${esc(g.name)}"><button type="button" class="btn" data-act="rand-group">Random Name</button></div>`) +
     fld('Category (choose or type your own)', `<input name="cat" list="gc" value="${esc(g.cat || CATS[0])}"><datalist id="gc">${CATS.map(c => `<option value="${c}">`).join('')}</datalist>`) +
     fld('Description', area('desc', g.desc)) +
-    fld('Colour', sw(g.color, 'color', PAL, PN)) +
-    fld('Emblem Mark (Ab = Automatic Initials)', sw(g.icon || 'AUTO', 'icon', SYMBOLS)) +
+    fld('Colour', swColor(g.color)) +
+    fld('Emblem', swEmblem(g.icon, 'lantern')) +
     fld('Members', checks('members', db.chars, g.members)) +
     fld('Related Groups', checks('rel', others, rel)) +
     fld('Significant Events or Contributions (one per line)', area('events', g.events)),
@@ -1582,21 +1795,44 @@ function storyForm(s = {}) {
   );
 }
 
-function rand() {
-  const used = db.chars.map(c => c.name.toLowerCase());
-  const cur = $('#fm [name=name]').value.toLowerCase();
-  const pool = db.settings.names.length ? db.settings.names : ['Pebble'];
-  const free = pool.filter(n => !used.includes(n.toLowerCase()) && n.toLowerCase() !== cur);
-  let n;
-  if (free.length) {
-    n = free[Math.floor(Math.random() * free.length)];
-  } else {
-    const b = pool[Math.floor(Math.random() * pool.length)];
-    let i = 2;
-    while (used.includes((b + ' ' + i).toLowerCase())) i++;
-    n = b + ' ' + i;
+/* ===== SELF-BUNDLING GITHUB PAGES PUBLISHER ===== */
+function downloadBundledHtml() {
+  try {
+    db.settings.updatedAt = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    save();
+    const docClone = document.documentElement.cloneNode(true);
+    /* Reset transient runtime UI states on the cloned DOM so visitors load cleanly */
+    const seedEl = docClone.querySelector('#archive-seed');
+    if (seedEl) {
+      seedEl.textContent = '\n' + JSON.stringify(db, null, 2) + '\n';
+    }
+    const ov = docClone.querySelector('#ov');
+    if (ov) { ov.hidden = true; ov.querySelector('#md').innerHTML = ''; }
+    const sr = docClone.querySelector('#sr');
+    if (sr) { sr.hidden = true; sr.innerHTML = ''; }
+    const tst = docClone.querySelector('#toast');
+    if (tst) { tst.hidden = true; tst.textContent = ''; }
+    const topBar = docClone.querySelector('#top-curator-bar');
+    if (topBar) topBar.hidden = true;
+    const cBtn = docClone.querySelector('#curator-btn');
+    if (cBtn) cBtn.classList.remove('active');
+    const cLbl = docClone.querySelector('#curator-label');
+    if (cLbl) cLbl.textContent = 'Curator Mode: Locked';
+
+    const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+    const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Downloaded index.html — upload this file to GitHub to publish!');
+  } catch (e) {
+    toast('Could not generate HTML bundle. Use Download JSON Backup instead.');
   }
-  $('#fm [name=name]').value = n;
 }
 
 /* ===== ACTIONS ===== */
@@ -1606,7 +1842,9 @@ const A = {
   'add-group': () => groupForm(),
   'add-story': () => storyForm(),
   close: closeM,
-  rand,
+  'rand-char': () => { $('#fm [name=name]').value = pickUniqueFromPool(CHAR_NAMES, db.chars.map(c => c.name)); },
+  'rand-class': () => { $('#fm [name=name]').value = pickUniqueFromPool(CLASS_NAMES, db.classes.map(k => k.name)); },
+  'rand-group': () => { $('#fm [name=name]').value = pickUniqueFromPool(GROUP_NAMES, db.groups.map(g => g.name)); },
   clear: () => {
     document.querySelectorAll('#fm input[type=text], #fm input:not([type]), #fm textarea').forEach(x => {
       if (x.id !== 'tag-in') x.value = '';
@@ -1625,7 +1863,7 @@ const A = {
     db.stories.forEach(s => s.chars = s.chars.filter(m => m !== i));
     location.hash = 'chars';
   }),
-  'del-class': i => ask(`Delete ${esc(get('classes', i).name)}? Members will remain in the archive without a class.`, () => {
+  'del-class': i => ask(`Delete ${esc(get('classes', i).name)}? Members will remain in the archive without a room.`, () => {
     db.chars.forEach(c => { if (c.classId === i) c.classId = ''; });
     db.stories.forEach(s => s.classes = s.classes.filter(m => m !== i));
     db.classes = db.classes.filter(k => k.id !== i);
@@ -1666,31 +1904,70 @@ const A = {
     db.settings.theme = order[(order.indexOf(cur) + 1) % order.length];
     save();
     applySet();
-    toast(`Theme: ${db.settings.theme.charAt(0).toUpperCase() + db.settings.theme.slice(1)}`);
+  },
+  'toggle-curator': () => {
+    if (isCurator) {
+      isCurator = false;
+      sessionStorage.removeItem(CURATOR_SESSION_KEY);
+      applyCuratorUI();
+      route();
+      toast('Switched to Read-Only Visitor View');
+    } else {
+      const pass = db.settings.curatorPass;
+      if (pass) {
+        $('#md').innerHTML = `<form id="unlock-fm">
+          <h2>Unlock Curator Mode</h2>
+          <p class="m">Enter your curator passcode to enable editing and publishing tools.</p>
+          <div class="f"><span>Passcode</span><input type="password" id="pass-in" required autofocus></div>
+          <p class="err" id="err"></p>
+          <div class="row"><button class="btn pri">Unlock</button><button type="button" class="btn" data-act="close">Cancel</button></div>
+        </form>`;
+        $('#ov').hidden = false;
+        $('#unlock-fm').onsubmit = e => {
+          e.preventDefault();
+          if ($('#pass-in').value === pass) {
+            isCurator = true;
+            sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
+            closeM();
+            applyCuratorUI();
+            route();
+            toast('Curator Mode unlocked');
+          } else {
+            $('#err').textContent = 'Incorrect passcode.';
+          }
+        };
+      } else {
+        isCurator = true;
+        sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
+        applyCuratorUI();
+        route();
+        toast('Curator Mode unlocked');
+      }
+    }
   },
   'save-set': () => {
     db.settings.sub = $('#s-sub').value.trim() || db.settings.sub;
     db.settings.acc = $('#s-acc').value;
-    db.settings.names = String($('#s-names').value || '').split(',').map(x => x.trim()).filter(Boolean);
+    db.settings.curatorPass = $('#s-pass').value;
     save();
     applySet();
-    toast('Settings saved');
+    toast('Archive settings updated');
   },
+  'publish-html': downloadBundledHtml,
   'download-backup': () => {
     try {
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const stamp = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `annex-archive-${stamp}.json`;
+      a.download = `annex-archive-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast('Backup file downloaded');
+      toast('JSON backup downloaded');
     } catch (e) {
-      toast('Could not trigger file download. Use Export JSON in Settings.');
+      toast('Could not trigger download.');
     }
   },
   export: () => {
@@ -1702,7 +1979,7 @@ const A = {
     try {
       const p = JSON.parse($('#io').value);
       if (!['chars', 'classes', 'groups', 'stories', 'rels', 'settings'].every(k => k in p)) throw 0;
-      ask('Importing will replace everything currently in your archive. Continue?', () => {
+      ask('Importing replaces everything currently in your archive. Continue?', () => {
         db = p;
         applySet();
         location.hash = 'home';
@@ -1711,8 +1988,11 @@ const A = {
       toast('Invalid Annex Archive JSON format.');
     }
   },
-  reset: () => ask('Clear the entire archive and start fresh? Download a backup first if you want to keep your entries.', () => {
-    db = SEED();
+  reset: () => ask('Wipe all characters, classes, groups, and stories from this browser?', () => {
+    db = {
+      settings: db.settings,
+      classes: [], chars: [], groups: [], rels: [], stories: []
+    };
     applySet();
     location.hash = 'home';
   })
@@ -1753,7 +2033,7 @@ document.addEventListener('change', e => {
     const r = new FileReader();
     r.onload = () => {
       $('#io').value = r.result;
-      toast('File loaded into box — click "Import from Box" to apply');
+      toast('Backup file loaded into box — click "Import JSON" to apply');
     };
     r.readAsText(t.files[0]);
   }
@@ -1776,16 +2056,25 @@ function search(q) {
 
 /* Router */
 function route() {
-  const h = location.hash.slice(1) || 'home';
+  const rawHash = location.hash.slice(1);
+  if (rawHash.toLowerCase() === 'admin') {
+    if (!isCurator && !db.settings.curatorPass) {
+      isCurator = true;
+      sessionStorage.setItem(CURATOR_SESSION_KEY, '1');
+      applyCuratorUI();
+    }
+    history.replaceState(null, '', '#home');
+  }
+  const h = (location.hash.slice(1) || 'home');
   const [t, ...r] = h.split('-');
-  const V = { home, chars, char, classes, class: klass, groups, group, chron, story, timeline, config };
+  const V = { home, chars, char, classes, class: klass, groups, group, chron, story, timeline, about };
   const key = KEY[t] ? (t === 'story' ? 'chron' : KEY[t]) : t;
   const main = $('#main');
   main.style.animation = 'none';
-  main.offsetHeight; /* trigger reflow for subtle entrance animation */
+  main.offsetHeight;
   main.style.animation = '';
   main.innerHTML = (V[t] || home)(r.join('-'));
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + key));
+  document.querySelectorAll('#nav a.nav-link').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + key));
   $('#sr').hidden = true;
   $('#q').value = '';
   window.scrollTo(0, 0);
@@ -1797,16 +2086,26 @@ function applySet() {
   if (th === 'auto') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', th);
 
-  const label = `Theme: ${th.charAt(0).toUpperCase() + th.slice(1)}`;
-  if ($('#theme-btn')) $('#theme-btn').textContent = label;
-  if ($('#theme-btn-top')) $('#theme-btn-top').textContent = label;
+  if ($('#theme-btn')) $('#theme-btn').textContent = `Theme: ${th.charAt(0).toUpperCase() + th.slice(1)}`;
+  if ($('#nav-sub')) $('#nav-sub').textContent = db.settings.sub;
 }
 
-$('#nav').innerHTML = NAV.map(([h, l]) => `<a href="#${h}"><span class="nav-dot"></span>${l}</a>`).join('');
-$('#foot').innerHTML = `${FLOWER}<div style="margin-top:6px">Every story leaves a footprint.</div>`;
+function applyCuratorUI() {
+  const topBar = $('#top-curator-bar');
+  const btn = $('#curator-btn');
+  const lbl = $('#curator-label');
+  const ico = $('#curator-icon');
+  if (topBar) topBar.hidden = !isCurator;
+  if (btn) btn.classList.toggle('active', isCurator);
+  if (lbl) lbl.textContent = isCurator ? 'Curator Mode: Active' : 'Curator Mode: Locked';
+  if (ico) ico.innerHTML = isCurator ? UNLOCK_SVG : LOCK_SVG;
+}
+
+$('#nav').innerHTML = NAV.map(([h, l]) => `<a class="nav-link" href="#${h}"><span class="nav-dot"></span>${l}</a>`).join('');
 
 addEventListener('hashchange', route);
 applySet();
+applyCuratorUI();
 route();
 </script>
 </body>
